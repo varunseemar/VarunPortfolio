@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Full Stack Developer — MERN & Java Spring Boot. Portfolio, projects, and skills." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Varun Seemar — Full Stack Developer</title>
+    <script>
+      // Apply the saved theme before first paint (defaults to dark).
+      // Drives both the preloader colors and the app, avoiding a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem("theme") || "dark";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <style>
+      #app-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 26px;
+        background: #0b0e18;
+        transition: opacity 0.5s ease;
+      }
+      html[data-theme="light"] #app-loader {
+        background: #f4f5fa;
+      }
+      #app-loader.loaded {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #app-loader .mark {
+        width: 72px;
+        height: 72px;
+        animation: loaderPulse 1.4s ease-in-out infinite;
+      }
+      #app-loader .bar {
+        width: 150px;
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+      html[data-theme="light"] #app-loader .bar {
+        background: rgba(0, 0, 0, 0.1);
+      }
+      #app-loader .bar > i {
+        display: block;
+        height: 100%;
+        width: 40%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #6eb4ff, #a882ff);
+        animation: loaderBar 1.1s ease-in-out infinite;
+      }
+      @keyframes loaderPulse {
+        0%, 100% { opacity: 0.55; transform: scale(0.96); }
+        50% { opacity: 1; transform: scale(1); }
+      }
+      @keyframes loaderBar {
+        0% { transform: translateX(-130%); }
+        100% { transform: translateX(330%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #app-loader .mark,
+        #app-loader .bar > i { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app-loader" aria-hidden="true">
+      <svg class="mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg" x1="12" y1="16" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#6eb4ff" />
+            <stop offset="1" stop-color="#a882ff" />
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="15" fill="#11141f" />
+        <text x="32" y="44" text-anchor="middle"
+              font-family="'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif"
+              font-weight="700" font-size="34" letter-spacing="-2" fill="url(#lg)">VS</text>
+      </svg>
+      <div class="bar"><i></i></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Failsafe: clear the preloader even if the app never mounts.
+      setTimeout(function () {
+        var l = document.getElementById("app-loader");
+        if (l) { l.classList.add("loaded"); setTimeout(function () { l.remove(); }, 600); }
+      }, 3000);
+    </script>
+  </body>
+</html>

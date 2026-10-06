@@ -81,7 +81,7 @@ The four big-number cards. Use **real, defensible numbers** from your work.
 ```js
 highlights: [
   { value: "60%",  label: "Onboarding effort cut via automated workflows" },
-  { value: "100+", label: "Revenue-generating transactions shipped to production" },
+  { value: "10,000+", label: "Transactions supported with 100% calculation accuracy" },
   // add or remove cards freely
 ],
 ```
@@ -95,8 +95,8 @@ Two cards showing the industries/problem-spaces you've shipped in.
 ```js
 aboutDomainsLead: "I've shipped production work across very different problem spaces …",
 domains: [
-  { area: "Fintech", where: "Taghash", desc: "Portfolio, dealflow & fund analytics …" },
-  { area: "Media & Video Tech", where: "Venera Technologies", desc: "Quality analysis of video, audio …" },
+  { area: "SaaS & Data Analytics", where: "Taghash", desc: "Org-wide analytics dashboards …" },
+  { area: "Media & Video Tech", where: "Venera Technologies", desc: "Rule-driven validation engines …" },
 ],
 ```
 - `area` — the domain name. `where` — the company. `desc` — one line of what you did there.

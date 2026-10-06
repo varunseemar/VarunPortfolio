@@ -8,7 +8,7 @@ export const profile = {
   bio: "Full-stack software engineer building products end to end with the MERN stack, Java Spring Boot, and PostgreSQL. I started out in C and C++ doing systems-level work, which gave me a habit of understanding what happens beneath the framework. I care about clean APIs, scalable backends, and shipping features that move real numbers.",
 
   aboutLead:
-    "With 2+ years building production software, I work end to end and ship with outcomes you can measure. I've owned systems from database schema to UI — automating workflows that cut onboarding effort by 60%, architecting a revenue feature now powering 100+ live transactions, and tuning backends for 30% faster queries.",
+    "With 2+ years building production software, I work end to end and ship with outcomes you can measure. I've owned systems from database schema to UI — automating workflows that cut onboarding effort by 60%, leading a transactions feature that supports 10,000+ transactions with 100% calculation accuracy, and tuning backends for 30% faster queries.",
 
   aboutBody:
     "I started in C and C++ doing systems-level work, so I read the layer beneath the framework — which means fewer surprises in production and code that holds up under load. Across MERN, Java Spring Boot, and PostgreSQL, I optimize for clean APIs, scalable architecture, and work that moves the business, not just the ticket count.",
@@ -17,22 +17,22 @@ export const profile = {
     "I've shipped production work across very different problem spaces — and ramped fast in each:",
   domains: [
     {
-      area: "Fintech",
+      area: "SaaS & Data Analytics",
       where: "Taghash",
-      desc: "Portfolio, dealflow & fund analytics, SAFE transactions, and revenue-critical financial workflows.",
+      desc: "Org-wide analytics dashboards, automated customer onboarding, transaction workflows, and AI-powered document automation.",
     },
     {
       area: "Media & Video Tech",
       where: "Venera Technologies",
-      desc: "Automated quality analysis of video, audio, and subtitles — media-check engines and multilingual subtitle pipelines.",
+      desc: "Rule-driven validation engines, automated multilingual subtitle pipelines, and performance benchmarking.",
     },
   ],
 
   highlights: [
     { value: "60%", label: "Onboarding effort cut via automated workflows" },
-    { value: "100+", label: "Revenue-generating transactions shipped to production" },
+    { value: "10,000+", label: "Transactions supported with 100% calculation accuracy" },
     { value: "30%", label: "Faster analytics queries through SQL optimization" },
-    { value: "500+", label: "Legacy media checks re-architected for scale" },
+    { value: "500+", label: "Validation rules re-architected for scale" },
   ],
 
   aiEra: {
@@ -44,8 +44,8 @@ export const profile = {
         body: "I ship features fast with Claude Code and Cline in my daily workflow — using AI to write, refactor, and review while I stay the architect.",
       },
       {
-        head: "Prompt engineering",
-        body: "I get real leverage from LLMs through precise prompting and context design, turning vague asks into production-ready output.",
+        head: "LLM-powered features",
+        body: "I build AI into the product itself — like an LLM workflow that reads company documents, extracts key details, and fills in the platform's data automatically.",
       },
       {
         head: "Automation-first mindset",
@@ -69,11 +69,11 @@ export const profile = {
     },
     {
       title: "Production ownership",
-      desc: "Led architecture on revenue-critical features with secure REST APIs, robust validation, and clean, maintainable design.",
+      desc: "Led architecture on business-critical features with secure REST APIs, robust validation, and clean, maintainable design.",
     },
     {
       title: "Moves real numbers",
-      desc: "Frames engineering in business outcomes — onboarding time, query latency, revenue enabled — not just shipped tickets.",
+      desc: "Frames engineering in business outcomes — onboarding time, query latency, customers won — not just shipped tickets.",
     },
   ],
 

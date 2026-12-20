@@ -1,12 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="vg" x1="12" y1="16" x2="52" y2="50" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#6EB4FF"/>
-      <stop offset="1" stop-color="#A882FF"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill="#0B0E18"/>
-  <text x="32" y="44" text-anchor="middle"
-        font-family="'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif"
-        font-weight="700" font-size="34" letter-spacing="-2" fill="url(#vg)">VS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#0b1310"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" fill="none" stroke="#2b4a3c" stroke-width="3"/>
+  <g fill="none" stroke="#b8f5d0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 19 L19.5 45 L29 19"/>
+    <path d="M53 22.5 C49.5 17.5 36.5 17 36.5 25.5 C36.5 33.5 53.5 30 53.5 38.5 C53.5 47 40 47.5 35.5 42"/>
+  </g>
+  <circle cx="54.5" cy="53" r="3.6" fill="#ff8a73"/>
 </svg>

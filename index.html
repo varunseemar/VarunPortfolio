@@ -1,104 +1,1403 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Full Stack Developer — MERN & Java Spring Boot. Portfolio, projects, and skills." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Varun Seemar — Full Stack Developer</title>
-    <script>
-      // Apply the saved theme before first paint (defaults to dark).
-      // Drives both the preloader colors and the app, avoiding a flash.
-      (function () {
-        try {
-          var t = localStorage.getItem("theme") || "dark";
-          document.documentElement.setAttribute("data-theme", t);
-        } catch (e) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
-    </script>
-    <style>
-      #app-loader {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 26px;
-        background: #0b0e18;
-        transition: opacity 0.5s ease;
-      }
-      html[data-theme="light"] #app-loader {
-        background: #f4f5fa;
-      }
-      #app-loader.loaded {
-        opacity: 0;
-        pointer-events: none;
-      }
-      #app-loader .mark {
-        width: 72px;
-        height: 72px;
-        animation: loaderPulse 1.4s ease-in-out infinite;
-      }
-      #app-loader .bar {
-        width: 150px;
-        height: 3px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.1);
-        overflow: hidden;
-      }
-      html[data-theme="light"] #app-loader .bar {
-        background: rgba(0, 0, 0, 0.1);
-      }
-      #app-loader .bar > i {
-        display: block;
-        height: 100%;
-        width: 40%;
-        border-radius: inherit;
-        background: linear-gradient(90deg, #6eb4ff, #a882ff);
-        animation: loaderBar 1.1s ease-in-out infinite;
-      }
-      @keyframes loaderPulse {
-        0%, 100% { opacity: 0.55; transform: scale(0.96); }
-        50% { opacity: 1; transform: scale(1); }
-      }
-      @keyframes loaderBar {
-        0% { transform: translateX(-130%); }
-        100% { transform: translateX(330%); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #app-loader .mark,
-        #app-loader .bar > i { animation: none; }
-      }
-    </style>
-  </head>
-  <body>
-    <div id="app-loader" aria-hidden="true">
-      <svg class="mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="lg" x1="12" y1="16" x2="52" y2="50" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#6eb4ff" />
-            <stop offset="1" stop-color="#a882ff" />
-          </linearGradient>
-        </defs>
-        <rect width="64" height="64" rx="15" fill="#11141f" />
-        <text x="32" y="44" text-anchor="middle"
-              font-family="'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif"
-              font-weight="700" font-size="34" letter-spacing="-2" fill="url(#lg)">VS</text>
-      </svg>
-      <div class="bar"><i></i></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varun Seemar — Portfolio</title>
+<meta name="description" content="Varun Seemar, full-stack engineer. React, Node.js, Spring Boot and PostgreSQL, plus AI tooling teams use every day: code-review pipelines, QA agents and LLM data pipelines.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23b8f5d0'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('vs-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
+:root{color-scheme:dark;--bg:#0b1310;--bg2:#101c17;--ink:#e8f1eb;--dim:#93a89c;--mint:#b8f5d0;--coral:#ff6f59;--line:#1f3029;--body:#c9d6ce;--chip:#2d453b;--card:#13221c;--glass:#0b1310c7;--on:#0b1310}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;letter-spacing:-.03em;line-height:1.02}
+#gl{position:fixed;inset:0;z-index:0;display:block;width:100%;height:100%;transition:opacity .6s}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.brand{font:700 18px "Inter Tight",sans-serif;text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:14px;color:var(--dim);padding:10px 12px;border-radius:999px;transition:color .2s,background .2s}
+nav a:hover,nav a.on{color:var(--bg);background:var(--mint)}
+main{position:relative;z-index:1}
+.stage{min-height:120vh;display:flex;align-items:center;padding:110px max(5vw,16px) 60px}
+.stage .copy{max-width:520px}
+#scrim{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#0b1310f2 0%,#0b1310b0 30%,#0b131000 56%);transition:opacity .6s;opacity:.4}
+#hero{min-height:100vh;padding-top:96px;padding-bottom:28px}
+#hero .copy{max-width:640px}
+#hero h1{font-size:clamp(52px,7.6vw,116px);font-weight:800}
+.role{font:300 clamp(20px,2.2vw,30px)/1.2 "Inter Tight",sans-serif;margin:14px 0 0;max-width:20ch;letter-spacing:-.02em}
+.role b{font-weight:700;color:var(--mint)}
+.ai-line{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;max-width:520px;color:var(--body);font-size:15px;line-height:1.5}
+.ai-line span{flex:none;background:var(--coral);color:#0b1310;font:700 13px "Inter Tight",sans-serif;padding:4px 11px;border-radius:999px;margin-top:1px}
+#ai{border-top:1px solid var(--line)}
+#ai h2{max-width:14ch}
+#ai h2 b{color:var(--coral);font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--mint);color:var(--mint);background:none;font-size:15px;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s,color .2s}
+.btn.fill{background:var(--mint);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,nav a:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.req{margin-top:22px;max-width:520px;border-top:1px solid var(--line);padding-top:20px}
+.req p{margin:0 0 12px;color:var(--dim);font-size:14px}
+#log{list-style:none;margin:14px 0 0;padding:12px 16px;font:13px/1.55 "JetBrains Mono",monospace;background:#0b1310d9;border-radius:14px;box-shadow:inset 0 0 0 1px #b8f5d01f;backdrop-filter:blur(6px);max-width:520px}
+#log li{display:flex;gap:10px;padding:2px 0;color:var(--body);transition:color .3s}
+#log li.on{color:var(--mint)}
+#log li span:first-child{color:var(--coral);width:5ch;flex:none;font-weight:600}
+#log li.on span:last-child{text-shadow:0 0 18px #b8f5d055}
+.layer-n{font:500 15px "Inter Tight",sans-serif;color:var(--coral);margin:0 0 14px}
+.stage h2{font-size:clamp(38px,5vw,64px);font-weight:700}
+.stage p{color:var(--body);margin:16px 0 0}
+.fig{display:flex;align-items:baseline;gap:14px;margin-top:24px;flex-wrap:wrap}
+.fig strong{font:800 clamp(52px,7vw,92px)/.9 "Inter Tight",sans-serif;color:var(--mint);letter-spacing:-.04em}
+.fig span{color:var(--dim);max-width:24ch;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{font-size:13px;padding:6px 12px;border:1px solid var(--chip);border-radius:999px;color:var(--ink)}
+.solid{position:relative;z-index:1;background:var(--bg);padding:clamp(64px,9vw,140px) max(5vw,16px)}
+.solid.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+.solid h2{font-size:clamp(40px,6vw,84px);font-weight:700;max-width:16ch}
+.lead{color:var(--dim);max-width:60ch;margin:18px 0 0;font-size:17px}
+/* timeline */
+.tl{margin-top:56px}
+.tl-axis{display:grid;grid-template-columns:repeat(5,1fr);color:var(--dim);font-size:13px;margin-left:clamp(0px,24%,300px);border-bottom:1px solid var(--line);padding-bottom:8px}
+.row{display:grid;grid-template-columns:clamp(120px,24%,300px) 1fr;align-items:center;border-bottom:1px solid var(--line);cursor:pointer}
+.row .who{padding:18px 16px 18px 0}
+.row .who b{display:block;font:700 18px "Inter Tight",sans-serif}
+.row .who span{color:var(--dim);font-size:14px}
+.track{position:relative;height:100%;min-height:72px}
+.bar{position:absolute;top:50%;height:14px;transform:translateY(-50%);border-radius:7px;background:var(--chip);transform-origin:left center}
+.bar.job{background:var(--mint)}
+.bar.now{background:linear-gradient(90deg,var(--mint),var(--coral))}
+.detail{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.row.open .detail{grid-template-rows:1fr}
+.detail>div{overflow:hidden}
+.detail ul{margin:0;padding:0 0 22px 20px;columns:2 340px;column-gap:40px;color:var(--body);font-size:15px}
+.detail li{margin-bottom:10px;break-inside:avoid}
+.hint{color:var(--dim);font-size:14px;margin-top:14px}
+/* projects */
+.plist{margin-top:48px;border-top:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 230px;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);position:relative}
+.proj h3{font-size:clamp(30px,4.2vw,58px);font-weight:700;transition:transform .4s cubic-bezier(.2,.8,.2,1),color .3s}
+.proj:hover h3{transform:translateX(14px);color:var(--mint)}
+.proj p{margin:0;color:var(--dim);font-size:15px}
+.proj .tags{font-size:13px;color:var(--ink);margin-top:8px}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.links a{font-size:14px;text-decoration:none;padding:10px 14px;border-radius:999px;border:1px solid var(--chip);white-space:nowrap}
+.links a:hover{border-color:var(--mint);color:var(--mint)}
+/* ai */
+.ai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 64px;margin-top:56px}
+.ai h3{font-size:26px;font-weight:700}
+.ai p{color:var(--body);margin:10px 0 0}
+/* edu */
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;margin-top:48px}
+.edu h3{font-size:22px}
+.edu .when{color:var(--coral);font-size:14px;margin-top:6px}
+.edu p{color:var(--body);font-size:15px;margin:10px 0 0}
+/* contact */
+#contact{background:var(--mint);color:var(--bg)}
+#contact h2{max-width:none}
+.mail{display:block;font:800 clamp(30px,6.4vw,104px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;text-decoration:none;margin-top:36px;overflow-wrap:anywhere}
+.mail:hover{color:#0b1310aa}
+.ways{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.ways a,.ways span{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;border:1.5px solid var(--bg);text-decoration:none;font-weight:600}
+.ways a:hover{background:var(--bg);color:var(--mint)}
+footer{position:relative;z-index:1;background:var(--bg);color:var(--dim);padding:28px max(5vw,16px);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* skills globe */
+#skills{position:relative;z-index:1;background:var(--bg);padding:clamp(72px,9vw,130px) max(5vw,16px)}
+.sk{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.sk h2{font-size:clamp(40px,5.4vw,80px);font-weight:700;max-width:11ch}
+.sk .lead{margin-top:18px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.cats button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--chip);background:none;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.cats button i{width:10px;height:10px;border-radius:50%;flex:none}
+.cats button:hover{border-color:var(--mint)}
+.cats button[aria-pressed=true]{background:var(--mint);color:#0b1310;border-color:var(--mint)}
+.globe-wrap{position:relative;height:min(78vh,620px);min-height:380px;cursor:grab;touch-action:none;border-radius:28px;background:radial-gradient(closest-side,var(--card),#0b131000)}
+.globe-wrap:active{cursor:grabbing}
+#globe{width:100%;height:100%;display:block}
+.ghint{text-align:center;color:var(--dim);font-size:14px;margin:18px 0 0;display:flex;align-items:center;justify-content:center;gap:8px}
+.ghint svg{flex:none}
+.sk-fallback{display:none;flex-wrap:wrap;gap:8px}
+.no-gl .globe-wrap{display:none}.no-gl .sk-fallback{display:flex}
+.sk-fallback span{border:1px solid var(--chip);border-radius:999px;padding:6px 12px;font:13px "JetBrains Mono",monospace}
+/* footer */
+footer.love{justify-content:center;border-top:1px solid var(--line);font:14px "JetBrains Mono",monospace}
+footer.love span{display:inline-flex;align-items:center;gap:7px}
+footer.love svg{color:#f43f5e;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,48%,100%{transform:scale(1)}7%{transform:scale(1.3)}14%{transform:scale(1)}21%{transform:scale(1.3)}28%{transform:scale(1)}}
+/* experience: sticky year */
+.xp{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;margin-top:56px}
+.ycol{position:relative}
+.ysticky{position:sticky;top:18vh}
+.year{position:relative;font:800 clamp(96px,13vw,210px)/1 "Inter Tight",sans-serif;letter-spacing:-.06em;overflow:hidden;height:1em;color:var(--mint)}
+.year .yv{display:block;will-change:transform}
+.year .yv+.yv{position:absolute;left:0;top:0}
+.year-sub{color:var(--ink);font:600 20px "Inter Tight",sans-serif;margin:16px 0 0;overflow:hidden;height:1.3em}
+.year-sub span{display:block}
+.ytl{list-style:none;margin:28px 0 0;padding:0;border-left:1px solid var(--line)}
+.ytl li{position:relative;padding:7px 0 7px 20px;color:var(--dim);font-size:14px;transition:color .3s}
+.ytl li::before{content:"";position:absolute;left:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--chip);transition:background .3s,transform .3s}
+.ytl li.on{color:var(--ink)}
+.ytl li.on::before{background:var(--mint);transform:scale(1.35);box-shadow:0 0 0 4px #b8f5d022}
+.job{padding:0 0 64px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.job:last-child{border-bottom:0;margin-bottom:0}
+.job h3{font-size:clamp(30px,3.4vw,48px);font-weight:700}
+.job .r{font-weight:600;margin:10px 0 0;color:var(--mint)}
+.job .w{color:var(--dim);margin:4px 0 0;font-size:15px}
+.job ul{margin:20px 0 0;padding-left:20px;color:var(--body)}
+.job li{margin-bottom:10px}
+.job li::marker{color:var(--coral)}
+.job .st{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.job .st li{font:13px "JetBrains Mono",monospace;border:1px solid var(--chip);border-radius:999px;padding:4px 11px;margin:0;color:var(--ink)}
+.job.now h3::after{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--coral);margin-left:14px;vertical-align:middle;animation:pu 2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 #ff6f5999}70%{box-shadow:0 0 0 12px #ff6f5900}100%{box-shadow:0 0 0 0 #ff6f5900}}
+/* projects: sideways gallery */
+#projects{position:relative;z-index:1;background:var(--bg2);overflow:hidden}
+.phead{padding:clamp(88px,8vw,112px) max(5vw,16px) 28px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;max-width:1340px}
+.phead h2{font-size:clamp(40px,5.2vw,80px);font-weight:700;max-width:12ch}
+.phead p{color:var(--dim);max-width:36ch;margin:0}
+.ptrack{display:flex;gap:24px;padding:0 max(5vw,16px) 90px;width:max-content}
+.card{width:min(78vw,600px);height:min(60vh,540px);border-radius:24px;padding:30px;display:flex;flex-direction:column;position:relative;overflow:hidden;flex:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-8px)}
+.card:nth-child(3n+1){background:var(--mint);color:#0b1310}
+.card:nth-child(3n+2){background:var(--card);color:var(--ink);border:1px solid var(--chip)}
+.card:nth-child(3n){background:var(--coral);color:#0b1310}
+.card .lang{font:500 14px "JetBrains Mono",monospace;opacity:.75;position:relative}
+.card svg{position:absolute;right:-10px;top:-10px;width:60%;color:currentColor}
+.card h3{margin-top:auto;font-size:clamp(42px,5vw,76px);font-weight:800;letter-spacing:-.05em;position:relative}
+.card p{margin:14px 0 0;max-width:42ch;position:relative}
+.card .tags{font:13px "JetBrains Mono",monospace;opacity:.75;margin-top:12px}
+.card .ln{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;position:relative}
+.card .ln a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.card:nth-child(3n+1) .ln a:hover,.card:nth-child(3n) .ln a:hover{background:#0b1310;color:var(--mint);border-color:#0b1310}
+.card:nth-child(3n+2) .ln a:hover{background:var(--mint);color:#0b1310;border-color:var(--mint)}
+.pbar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:40px;height:2px;background:var(--chip)}
+.pbar i{display:block;height:100%;width:100%;background:var(--mint);transform-origin:left;transform:scaleX(0)}
+/* contact: contour field */
+#contact{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;align-items:center}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+#contact .wrap{position:relative;z-index:1;width:100%}
+#contact h2{font-size:clamp(44px,6.6vw,104px);font-weight:300;max-width:15ch}
+#contact h2 b{font-weight:800;color:var(--mint)}
+#contact .mail{display:inline-block;color:#ff8a73;padding-bottom:.08em;background:linear-gradient(currentColor,currentColor) 0 100%/0% .06em no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1),color .3s}
+#contact .mail:hover,#contact .mail:focus-visible{color:var(--mint);background-size:100% .06em}
+.copy-mail{margin-top:14px;color:var(--dim);font-size:14px}
+#contact .ways a,#contact .ways span{border-color:#ffffff55;background:#0b131099}
+#contact .ways a:hover{background:var(--mint);color:#0b1310;border-color:var(--mint)}
+.req .hintline{color:var(--body);font-size:15px;margin:0 0 12px;max-width:46ch}
+#log li span:first-child{width:7ch}
+@media(max-width:860px){
+  .sk{grid-template-columns:1fr}
+  .globe-wrap{height:420px;min-height:0}
+  .xp{grid-template-columns:1fr;gap:20px}
+  .year{position:relative;top:0;font-size:92px}
+  .ysticky{position:relative;top:0}
+  .ytl{display:none}
+  .ptrack{width:auto;flex-direction:column}
+  .card{width:100%;height:auto;min-height:420px}
+  .pbar{display:none}
+  nav{display:none}
+  .stage{align-items:flex-end;min-height:110vh}
+  .stage .copy{background:#0b1310e0;padding:22px;border-radius:18px}
+  #hero .copy{background:none;padding:0}
+  #scrim{background:linear-gradient(#0b1310d0,#0b131060 45%,#0b1310d0)}
+  #hero{align-items:center}
+  .proj{grid-template-columns:1fr}
+  .links{justify-content:flex-start}
+  .ai{grid-template-columns:1fr;gap:36px}
+  .tl-axis{margin-left:0;grid-template-columns:repeat(5,1fr)}
+  .row{grid-template-columns:1fr}
+  .row .who{padding-bottom:0}
+  .track{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- day theme ---------- */
+html[data-theme=light]{color-scheme:light;--bg:#eef2ea;--bg2:#e3eadf;--ink:#12211b;--dim:#52665b;--mint:#1f7a53;--coral:#d9472f;--line:#cfdacd;--body:#33463c;--chip:#b7c8bb;--card:#ffffff;--glass:#eef2eacc;--on:#ffffff}
+html[data-theme=light] nav a:hover,html[data-theme=light] nav a.on,html[data-theme=light] .btn.fill,html[data-theme=light] .cats button[aria-pressed=true]{color:#fff}
+html[data-theme=light] #scrim{background:linear-gradient(90deg,#eef2eaf5 0%,#eef2eacc 34%,#eef2ea00 58%);opacity:.9}
+html[data-theme=light] .role{font-weight:400}
+html[data-theme=light] #hero .req p,html[data-theme=light] .req .hintline{color:var(--body)}
+html[data-theme=light] #log{background:#ffffffd9;box-shadow:inset 0 0 0 1px #1f7a5326,0 10px 30px -18px #12211b40}
+html[data-theme=light] #log li.on span:last-child{text-shadow:none}
+html[data-theme=light] .globe-wrap{background:radial-gradient(closest-side,#ffffff,#eef2ea00)}
+html[data-theme=light] .card:nth-child(3n+1){background:#bfead0;color:#12211b}
+html[data-theme=light] .card:nth-child(3n){background:#ffb19f;color:#12211b}
+html[data-theme=light] .card:nth-child(3n+2){box-shadow:0 20px 50px -30px #12211b55}
+html[data-theme=light] .card:nth-child(3n+1) .ln a:hover,html[data-theme=light] .card:nth-child(3n) .ln a:hover{background:#12211b;color:#fff;border-color:#12211b}
+html[data-theme=light] .card:nth-child(3n+2) .ln a:hover,html[data-theme=light] #contact .ways a:hover{color:#fff}
+html[data-theme=light] #contact .mail{color:#c4402a}
+html[data-theme=light] #contact .mail:hover{color:var(--mint)}
+html[data-theme=light] #contact .ways a,html[data-theme=light] #contact .ways span{border-color:#12211b38;background:#ffffffb8}
+html[data-theme=light] .ytl li.on::before{box-shadow:0 0 0 4px #1f7a5322}
+@media(max-width:860px){
+  html[data-theme=light] .stage .copy{background:#eef2eae6}
+  html[data-theme=light] #hero .copy{background:none}
+  html[data-theme=light] #scrim{background:linear-gradient(#eef2ead0,#eef2ea60 45%,#eef2ead0)}
+}
+/* ---------- day / night switch ---------- */
+.hright{display:flex;align-items:center;gap:14px}
+.tsw{position:relative;flex:none;width:64px;height:32px;border-radius:999px;border:0;padding:0;cursor:pointer;overflow:hidden;background:linear-gradient(180deg,#081226,#18244d);box-shadow:inset 0 2px 6px #0009,0 0 0 1px #ffffff1f}
+.tsw:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.tsw-sky{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#4fa3ee,#bfe3ff);opacity:0;transition:opacity .6s ease}
+.tsw .st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px #fff9;transition:transform .6s ease,opacity .45s ease}
+.tsw .s1{left:11px;top:9px}.tsw .s2{left:21px;top:19px;width:1.5px;height:1.5px}.tsw .s3{left:30px;top:7px;width:1.5px;height:1.5px}.tsw .s4{left:15px;top:23px;width:1px;height:1px}
+.tsw .cl{position:absolute;height:7px;border-radius:7px;background:#fff;opacity:0;transform:translateY(9px);transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .45s ease}
+.tsw .cl::before{content:"";position:absolute;border-radius:50%;background:#fff}
+.tsw .c1{width:17px;right:7px;top:17px}.tsw .c1::before{width:9px;height:9px;left:3px;top:-5px}
+.tsw .c2{width:11px;right:21px;top:10px;transition-delay:.06s}.tsw .c2::before{width:6px;height:6px;left:2px;top:-3px}
+.tsw-knob{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffffff,#dfe3ea 55%,#aab4c4);box-shadow:0 0 10px 2px #cfe0ff55,inset -3px -3px 6px #0003;transform:translateX(32px) rotate(0deg);transition:transform .75s cubic-bezier(.5,1.45,.45,1),background .5s ease,box-shadow .5s ease}
+.tsw-knob i{position:absolute;border-radius:50%;background:#8f9bb066;box-shadow:inset 1px 1px 1px #0002;transition:opacity .35s ease}
+.tsw-knob .k1{width:7px;height:7px;left:5px;top:6px}.tsw-knob .k2{width:4px;height:4px;left:14px;top:14px}.tsw-knob .k3{width:3px;height:3px;left:8px;top:16px}
+.tsw:hover .tsw-knob{box-shadow:0 0 14px 4px #cfe0ff77,inset -3px -3px 6px #0003}
+html[data-theme=light] .tsw-sky{opacity:1}
+html[data-theme=light] .tsw .st{opacity:0;transform:translateY(-8px)}
+html[data-theme=light] .tsw .cl{opacity:.95;transform:none}
+html[data-theme=light] .tsw-knob{transform:translateX(0) rotate(-200deg);background:radial-gradient(circle at 40% 38%,#fffbe2,#ffd257 55%,#ff9a2a);box-shadow:0 0 12px 4px #ffc24d99,inset -2px -2px 5px #c2620033}
+html[data-theme=light] .tsw-knob i{opacity:0}
+html[data-theme=light] .tsw:hover .tsw-knob{box-shadow:0 0 18px 6px #ffc24dbb,inset -2px -2px 5px #c2620033}
+#sky{position:fixed;inset:0;z-index:100;width:100%;height:100%;pointer-events:none;display:none}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="scrim" aria-hidden="true"></div>
+<header>
+  <a class="brand" href="#hero">Varun Seemar</a>
+  <div class="hright">
+  <nav id="nav">
+    <a href="#interface">Interface</a><a href="#services">Services</a><a href="#intelligence">AI</a><a href="#data">Data</a><a href="#systems">Systems</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="themeBtn" class="tsw" type="button" role="switch" aria-checked="true" aria-label="Switch to day theme">
+    <span class="tsw-sky"></span><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><i class="st s4"></i><i class="cl c1"></i><i class="cl c2"></i>
+    <span class="tsw-knob"><i class="k1"></i><i class="k2"></i><i class="k3"></i></span>
+  </button>
+  </div>
+</header>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<div id="stack">
+  <section class="stage" id="hero">
+    <div class="copy">
+      <h1>Varun<br>Seemar</h1>
+      <p class="role">Full-stack engineer who owns <b>every layer</b> of a feature, from the first customer call to production.</p>
+      <div class="cta">
+        <a class="btn fill" href="https://varunseemar.github.io/VarunPortfolio/varun_seemar_resume_Fullstack.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="req">
+        <p class="hintline">What happens when someone clicks “Save” in an app I build? Trace one request and watch each layer light up, or scroll to fly down the stack.</p>
+        <button class="btn" id="send" type="button">Trace a request</button>
+        <ol id="log" aria-live="polite">
+          <li><span>UI</span><span>React sends the form and a document from the browser</span></li>
+          <li><span>API</span><span>Express checks it and runs the rules</span></li>
+          <li><span>AI</span><span>An LLM reads the attached document and pulls out the details</span></li>
+          <li><span>DB</span><span>PostgreSQL saves it in a transaction</span></li>
+          <li><span>Done</span><span>The answer climbs back to the screen</span></li>
+        </ol>
+      </div>
     </div>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-    <script>
-      // Failsafe: clear the preloader even if the app never mounts.
-      setTimeout(function () {
-        var l = document.getElementById("app-loader");
-        if (l) { l.classList.add("loaded"); setTimeout(function () { l.remove(); }, 600); }
-      }, 3000);
-    </script>
-  </body>
+  </section>
+
+  <section class="stage" id="interface">
+    <div class="copy">
+      <p class="layer-n">Layer one · Interface</p>
+      <h2>The part people touch.</h2>
+      <p>React and Next.js front ends, with React Native for mobile. At Taghash I build the screens VC and PE teams run their portfolios on: cap tables, MIS metrics tables and analytics dashboards. At School To College, a responsive web and mobile experience for students and families.</p>
+      <div class="fig"><strong>60%</strong><span>less onboarding effort, from setup templates that stay in sync for every customer</span></div>
+      <ul class="chips"><li>React</li><li>Next.js</li><li>React Native</li><li>Redux</li><li>TypeScript</li><li>Tailwind</li><li>MUI</li></ul>
+    </div>
+  </section>
+
+  <section class="stage" id="services">
+    <div class="copy">
+      <p class="layer-n">Layer two · Services</p>
+      <h2>Where the rules live.</h2>
+      <p>Node.js and Express services on PostgreSQL, Spring Boot microservices, JWT and OAuth 2.0. I built the financial transactions engine behind Taghash’s portfolio module: every investment and divestment type, SAFEs and secondary transactions, all rolled up into an end-to-end cap table.</p>
+      <div class="fig"><strong>10,000+</strong><span>transactions calculated with 100% accuracy, in an engine that helped win new customers</span></div>
+      <ul class="chips"><li>Node.js</li><li>Express</li><li>Spring Boot</li><li>REST APIs</li><li>Microservices</li><li>JWT</li><li>OAuth 2.0</li></ul>
+    </div>
+  </section>
+
+  <section class="stage" id="intelligence">
+    <div class="copy">
+      <p class="layer-n">Layer three · AI</p>
+      <h2>Where the work gets smarter.</h2>
+      <p>I build AI into the product and into how the team ships. An AI reviewer in GitLab CI comments on every merge request. An AI QA agent tests each one in its own sandbox and files ranked bug reports. LLM pipelines turn documents and PDFs into clean, checked data.</p>
+      <div class="fig"><strong>&lt;$0.01</strong><span>per AI code review, with code kept private through zero-data-retention routing</span></div>
+      <ul class="chips"><li>LLMs</li><li>AI agents</li><li>RAG</li><li>Claude Code</li><li>Playwright</li><li>Python</li></ul>
+    </div>
+  </section>
+
+  <section class="stage" id="data">
+    <div class="copy">
+      <p class="layer-n">Layer four · Data</p>
+      <h2>Where speed is won or lost.</h2>
+      <p>An organization-wide analytics platform on PostgreSQL, with SQL-tuned queries for full-history and time-bounded metrics. For School To College, MongoDB holds the NEET cutoff and seat-allotment data that an LLM pipeline extracts from official PDFs and checks before it powers rank-based predictions.</p>
+      <div class="fig"><strong>30%</strong><span>faster analytics queries after SQL optimization</span></div>
+      <ul class="chips"><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>SQL optimization</li><li>Vector search</li></ul>
+    </div>
+  </section>
+
+  <section class="stage" id="systems">
+    <div class="copy">
+      <p class="layer-n">Layer five · Systems</p>
+      <h2>Where I started, and where it all runs.</h2>
+      <p>C and C++ came first, so I read the layer under the framework. At Venera I moved a tightly coupled rule schema to an XML-driven engine and benchmarked throughput on EC2 and on-premise. Today I ship with Docker and CI/CD, and School To College runs on a free-tier stack that costs almost nothing to host.</p>
+      <div class="fig"><strong>500+</strong><span>validation rules re-architected for scale</span></div>
+      <ul class="chips"><li>C++</li><li>C</li><li>Java</li><li>Rust</li><li>AWS</li><li>Docker</li><li>CI/CD</li><li>Linux</li></ul>
+    </div>
+  </section>
+</div>
+
+<section class="solid alt" id="ai">
+  <div class="wrap">
+    <h2>AI is part of <b>how I ship.</b></h2>
+    <p class="lead">Not a demo on the side: tools the team uses every day, built with guardrails so code and data stay safe.</p>
+    <div class="ai" id="aiList"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sk">
+    <div>
+      <h2>A world of tools I build with.</h2>
+      <p class="lead">Drag the globe to spin it; it picks the rotation back up on its own after a few seconds. Pick a group to light up its tools.</p>
+      <div class="cats" id="cats" role="group" aria-label="Highlight a group of skills"></div>
+    </div>
+    <div>
+      <div class="globe-wrap" id="globeWrap" aria-label="Rotating globe of skills"><canvas id="globe"></canvas></div>
+      <p class="ghint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Drag to spin</p>
+      <div class="sk-fallback" id="skFallback"></div>
+    </div>
+  </div>
+</section>
+
+<section class="solid alt" id="work">
+  <div class="wrap">
+    <h2>From systems code to the whole stack.</h2>
+    <div class="xp">
+      <div class="ycol"><div class="ysticky" aria-hidden="true">
+        <div class="year" id="yearBox"><span class="yv">2026</span></div>
+        <p class="year-sub"><span id="yearSub">School To College</span></p>
+        <ol class="ytl" id="ytl"></ol>
+      </div></div>
+      <div id="jobs"></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="phead"><h2>Things I built, shipped and learned from.</h2><p>Seventeen projects, from a live NEET counselling platform to AI and RAG apps, system design, Spring Boot services and MERN products. Keep scrolling to move through them.</p></div>
+  <div class="ptrack" id="ptrack"></div>
+  <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+</section>
+
+
+
+<section class="solid" id="edu">
+  <div class="wrap">
+    <h2>Training and education</h2>
+    <div class="edu" id="eduList"></div>
+  </div>
+</section>
+
+<section class="solid" id="contact">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Hiring for a team that owns <b>the whole stack?</b></h2>
+    <a class="mail" href="mailto:varunseemar1@gmail.com">varunseemar1@gmail.com</a>
+    <div class="ways">
+      <a href="https://www.linkedin.com/in/varun-seemar-8018791a6" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/varunseemar" target="_blank" rel="noopener">GitHub</a>
+      <span>+91 7011991313</span>
+      <span>Delhi, India</span>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="love"><span>Built with <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-label="love"><path d="M12 21s-6.7-4.3-9.3-8.2C.9 10.1 1.6 6.6 4.4 5.3 6.4 4.4 8.6 5 10 6.6c.5.6 1 1.2 2 2.4.9-1.1 1.4-1.7 2-2.4 1.4-1.6 3.6-2.2 5.6-1.3 2.8 1.3 3.5 4.8 1.7 7.5C18.7 16.7 12 21 12 21z"/></svg> by Varun Seemar</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- theme bus: every scene registers how it re-colours itself ---------- */
+const THEME = {mode: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', fns: []};
+const isDay = () => THEME.mode === 'light';
+const onTheme = fn => { THEME.fns.push(fn); fn(THEME.mode); };
+function setTheme(m) {
+  THEME.mode = m; document.documentElement.dataset.theme = m;
+  try { localStorage.setItem('vs-theme', m); } catch (e) {}
+  THEME.fns.forEach(f => f(m));
+}
+
+/* ---------- content ---------- */
+const jobs = [
+  {y:'2026', co:'School To College', now:true, role:'Founding Engineer · pro bono, part-time', w:'May 2026 – present · Remote · schooltocollege.in', st:['Next.js','MongoDB','LLMs','Netlify','CI/CD'], pts:[
+    'Solo founding engineer, owning the product end to end: I designed, built and deployed a NEET counselling platform for students and families, from the architecture to the custom domain, business email and production hosting.',
+    'Built an LLM pipeline that extracts and structures NEET cutoff and seat-allotment data from official MCC and state PDFs, with automated QA checks, to power rank-based college admission predictions.',
+    'One full-stack Next.js app with no separate backend, MongoDB for storage and a responsive web and mobile experience, deployed continuously on Netlify on a free-tier stack that keeps hosting cost near zero.']},
+  {y:'2025', co:'Taghash.io', now:true, role:'Full-Stack Software Engineer', w:'Sep 2025 – present · Udupi, Karnataka', st:['Node.js','Express','React','PostgreSQL','Python','LLMs','Docker','GitLab CI','Playwright'], pts:[
+    'Sole end-to-end owner of the portfolio module of a VC/PE platform: I work directly with customers on requirements, then design, build, test and ship every feature to production.',
+    'Built the financial transactions engine: multiple investment and divestment types, SAFE and secondary transactions, an end-to-end cap table and an MIS metrics table, with 100% calculation accuracy across 10,000+ transactions. It helped win new customers.',
+    'Architected an organization-level analytics platform whose SQL-optimized queries run 30% faster.',
+    'Automated customer onboarding with mutually synced templates, cutting onboarding effort by 60%.',
+    'Built an AI code-review pipeline in GitLab CI (LLMs, Python, Docker) that posts inline merge-request findings. Incremental review state (129 → 53 files on one MR), noise filtering and zero-data-retention routing keep it focused and private, at under $0.01 per review.',
+    'Developed an autonomous AI QA agent (Claude Code, Playwright) that tests each merge request in an isolated environment, runs happy-path and adversarial scenarios, and posts severity-ranked P0–P3 bug reports with screenshots. It is sandboxed, with allow-listed tools, restricted network access and scoped credentials.',
+    'Built an LLM workflow that reads company documents, extracts the key details and fills in platform data automatically.',
+    'Built secure REST APIs in Node.js, Express and PostgreSQL with strong validation and clean architecture.']},
+  {y:'2024', co:'Cuvette', role:'Full-stack web development intern', w:'Mar 2024 – Oct 2024 · Remote', st:['React','Node.js','Express','MongoDB','JWT','OAuth 2.0'], pts:[
+    'Built end-to-end MERN projects, including a Movie Library, a Jira clone and an Instagram clone, in an Agile/Scrum team.',
+    'Designed scalable REST APIs, modular React components with state management, and secure JWT authentication with role-based access.',
+    'Designed modular micro-frontend components and REST services for a story viewer platform.']},
+  {y:'2022', co:'Venera Technologies', role:'Associate Software Engineer', w:'Oct 2022 – Oct 2023 · Noida, Uttar Pradesh', st:['C++','Java','MySQL','REST APIs','AWS','Agile'], pts:[
+    'Re-architected backend workflows by moving 500+ validation rules from a tightly coupled DB schema to a scalable XML-driven engine.',
+    'Integrated AWS Transcribe through secure REST APIs to automate subtitles and multilingual processing, improving pipeline efficiency by 30%.',
+    'Built a benchmarking utility for throughput under AWS EC2 and on-premise loads, catching architectural bottlenecks early.']},
+];
+document.getElementById('jobs').innerHTML = jobs.map(j => `<article class="job${j.now?' now':''}" data-y="${j.y}" data-co="${esc(j.co)}">
+  <h3>${esc(j.co)}</h3><p class="r">${esc(j.role)}</p><p class="w">${esc(j.w)}</p>
+  <ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+  <ul class="st">${j.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+
+// ranked: shipped products and AI work first, then backend and system design, then the MERN builds
+const projects = [
+  {t:'School To College', l:'Next.js', d:'A live NEET counselling platform for students and families. Rank-based college predictions run on cutoff and seat data that an LLM pipeline pulls out of official PDFs and checks.', tags:'Next.js · MongoDB · LLMs · Netlify', demo:'https://schooltocollege.in', live:'Visit the site'},
+  {t:'SignalScout', l:'Python', d:'A lead engine built on buying signals: it watches startup funding news, uses AI to pull out who raised and from whom, and ranks each lead against your ideal customer with a plain-English reason.', tags:'Scrapy · Gemini · FastAPI · PostgreSQL · Next.js', gh:'signalscout', demo:'https://signalscout-seven.vercel.app'},
+  {t:'AI Journal', l:'JavaScript', d:'A private journal you can ask questions. Answers come only from your own entries, with citations, using retrieval over a pgvector store and a swappable LLM.', tags:'React · Express · Neon pgvector · Ollama / OpenRouter · RAG', gh:'ai-journal-rag'},
+  {t:'Interview Assistant', l:'JavaScript', d:'Listens live, transcribes, detects when a question ends and streams a short answer. Measured about 1.4–1.5 s from the last word to the first answer token.', tags:'Node.js · React · Deepgram · Groq · Streaming', gh:'realtime-interview-assistant'},
+  {t:'Voice Invoice Assistant', l:'TypeScript', d:'Upload invoices and ask about them out loud. OCR reads each one, a RAG pipeline over embeddings finds the answer, and it hands off to a person when it does not know.', tags:'React · Node.js · Tesseract.js · Embeddings · RAG · Web Speech', gh:'invoice-speak'},
+  {t:'TaskFlow', l:'TypeScript', d:'Full-stack task manager: a typed REST API on PostgreSQL, a Next.js front end, httpOnly-cookie JWT auth, an admin role and live updates over WebSockets. Dockerized, tested and run through CI.', tags:'Next.js · Prisma · PostgreSQL · Socket.IO · Docker · GitHub Actions', gh:'Rival.io-Assessment', demo:'https://rival-io-assessment-vijj.vercel.app'},
+  {t:'Order & Inventory Sync', l:'System design', d:'A design for taking orders from four sales channels, keeping stock in sync with one warehouse without overselling, and sending confirmed orders to the ERP. Covers concurrency, failure handling and trade-offs.', tags:'Node.js · PostgreSQL · Redis / BullMQ · AWS ECS Fargate', gh:'mars-inventory-sync'},
+  {t:'E-Wallet', l:'Java', d:'A Spring Boot wallet with a separate add-funds microservice and a Node.js payment gateway service. Send, receive and top up, secured with JWT.', tags:'Spring Boot · JWT · Microservices · PostgreSQL · Node.js', gh:'e-wallet'},
+  {t:'Digital Library', l:'Java', d:'A Spring Boot REST API for books, users and memberships, with role-based security, validation and correct status codes.', tags:'Spring Boot · Spring Security · JPA · REST', gh:'digital-library'},
+  {t:'URL Shortener', l:'TypeScript', d:'A NestJS service that shortens links, with JWT login, rate limiting, Swagger docs and a Docker setup.', tags:'NestJS · MongoDB · Passport JWT · Throttler · Docker', gh:'url_shortner'},
+  {t:'Job Portal', l:'JavaScript', d:'Two-sided hiring platform: recruiters post and manage jobs, candidates browse and apply.', tags:'React · Node.js · Express · MongoDB', gh:'JobPortal', demo:'https://frontend-job-portal-black.vercel.app/'},
+  {t:'Instagram Clone', l:'JavaScript', d:'Photo sharing with stories, likes and image downloads.', tags:'React · Node.js · Express · MongoDB', gh:'Instagram-Clone', demo:'https://cuvettefinalevaluationmarch.vercel.app/'},
+  {t:'Jira Clone', l:'JavaScript', d:'Project management: create tasks, assign them and track work across a board.', tags:'React · Node.js · Express · MongoDB', gh:'FinalEvaluation2', demo:'https://frontend-final-evaluation2.vercel.app/Login'},
+  {t:'Smart Agriculture', l:'JavaScript', d:'A MERN platform for farmers and researchers to monitor and manage crops, fields and farm activity in one place.', tags:'React · Node.js · Express · MongoDB', gh:'smart-agriculture-combined', demo:'https://smart-agriculture-xi.vercel.app'},
+  {t:'Tasks & Feed', l:'JavaScript', d:'Accounts, a drag-and-drop task board and a content feed with media stored on Cloudinary.', tags:'React · Node.js · Express · MongoDB · Cloudinary', gh:'affworld_combined', demo:'https://affworld-project-two.vercel.app'},
+  {t:'AI Pocket Notes', l:'JavaScript', d:'Notes that run fully in the browser, with translation, text-to-speech and dictation.', tags:'React · AI · Web Speech API', gh:'PocketNotesUpdated', demo:'https://pocketnotes-xi.vercel.app/'},
+  {t:'Movie Library', l:'JavaScript', d:'Browse and search films by genre and dig into each title’s details.', tags:'React · Vite', gh:'React-Capstone-Project', demo:'https://react-capstone-project-black.vercel.app/'},
+];
+const projLang = {'e-wallet':'Java'};
+const glyph = seed => { let a = seed*9301 + 49297; const r = () => (a = (a*9301 + 49297) % 233280)/233280; let out = '';
+  for (let y = 0; y < 7; y++) for (let x = 0; x < 8; x++) { const v = r(); if (v > .5) out += `<rect x="${x*13}" y="${y*13}" width="${v > .86 ? 24 : 11}" height="${v > .93 ? 24 : 11}" rx="2.5" fill="currentColor" opacity="${(.1 + v*.35).toFixed(2)}"/>`; }
+  return `<svg viewBox="0 0 116 100" aria-hidden="true">${out}</svg>`; };
+document.getElementById('ptrack').innerHTML = projects.map((p,i) => `<article class="card">
+  ${glyph(i + 4)}<span class="lang">${esc(p.l)}${/AI|LLM|RAG|Gemini|Groq|Embeddings/.test(p.tags + p.d) ? ' · AI' : ''}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="tags">${esc(p.tags)}</p>
+  <div class="ln">${p.gh?`<a href="https://github.com/varunseemar/${esc(p.gh)}" target="_blank" rel="noopener">Code</a>`:''}${p.demo?`<a href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(p.live || 'Live demo')}</a>`:''}</div></article>`).join('');
+
+const ai = [
+  ['AI code review in CI','A GitLab CI pipeline (LLMs, Python, Docker) posts inline findings on every merge request. It reviews only what changed since the last pass (129 → 53 files on one MR), filters out noise and keeps code private, for under a cent per review.'],
+  ['An AI QA agent','Built on Claude Code and Playwright, it tests each merge request in an isolated environment, runs happy-path and adversarial scenarios, and files P0–P3 bug reports with screenshots. It runs sandboxed, with allow-listed tools, restricted network access and scoped credentials.'],
+  ['LLM data pipelines','At Taghash, an LLM workflow reads company documents and fills in the platform’s data, so nobody types it in. At School To College, one extracts NEET cutoffs and seat allotments from official PDFs and checks them automatically.'],
+  ['AI-accelerated delivery','Claude Code and Cline help me write, refactor and review every day, while I stay the architect and own every line that ships.'],
+];
+document.getElementById('aiList').innerHTML = ai.map(([h,b]) => `<div><h3>${esc(h)}</h3><p>${esc(b)}</p></div>`).join('');
+
+const edu = [
+  ['B.Tech, Computer Science','Amity University, Noida','Jul 2017 – May 2021','CGPA 7.13'],
+  ['Java backend development','GeeksforGeeks','Jan 2025 – Apr 2025','Spring Boot, Hibernate, JPA, PostgreSQL and microservices.'],
+  ['Full-stack web development','Cuvette','Mar 2024 – Oct 2024','MERN, JWT, OAuth 2.0 and role-based access.'],
+  ['160 days of problem solving','GeeksforGeeks','Feb 2025 – Jul 2025','Daily data structures and algorithms in Java.'],
+];
+document.getElementById('eduList').innerHTML = edu.map(([a,b,c,d]) => `<div><h3>${esc(a)}</h3><p class="when">${esc(b)} · ${esc(c)}</p><p>${esc(d)}</p></div>`).join('');
+
+
+/* ---------- skills globe (ported from the original site) ---------- */
+{
+const skillMeta = {"React":{"color":"#61DAFB","letter":"R","path":"M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"},"Next.js":{"color":"#0EA5E9","letter":"N","path":"M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"},"Redux":{"color":"#764ABC","letter":"Rx","path":"M16.634 16.504c.87-.075 1.543-.84 1.5-1.754-.047-.914-.796-1.648-1.709-1.648h-.061a1.71 1.71 0 00-1.648 1.769c.03.479.226.869.494 1.153-1.048 2.038-2.621 3.536-5.005 4.795-1.603.838-3.296 1.154-4.944.93-1.378-.195-2.456-.81-3.116-1.799-.988-1.499-1.078-3.116-.255-4.734.6-1.17 1.499-2.023 2.099-2.443a9.96 9.96 0 01-.42-1.543C-.868 14.408-.416 18.752.932 20.805c1.004 1.498 3.057 2.456 5.304 2.456.6 0 1.23-.044 1.843-.194 3.897-.749 6.848-3.086 8.541-6.532zm5.348-3.746c-2.32-2.728-5.738-4.226-9.634-4.226h-.51c-.253-.554-.837-.899-1.498-.899h-.045c-.943 0-1.678.81-1.647 1.753.03.898.794 1.648 1.708 1.648h.074a1.69 1.69 0 001.499-1.049h.555c2.309 0 4.495.674 6.488 1.992 1.527 1.005 2.622 2.323 3.237 3.897.538 1.288.509 2.547-.045 3.597-.855 1.647-2.294 2.517-4.196 2.517-1.199 0-2.367-.375-2.967-.644-.36.298-.96.793-1.394 1.093 1.318.598 2.652.943 3.94.943 2.922 0 5.094-1.647 5.919-3.236.898-1.798.824-4.824-1.47-7.416zM6.49 17.042c.03.899.793 1.648 1.708 1.648h.06a1.688 1.688 0 001.648-1.768c0-.9-.779-1.647-1.693-1.647h-.06c-.06 0-.15 0-.226.029-1.243-2.098-1.768-4.347-1.572-6.772.12-1.828.72-3.417 1.797-4.735.9-1.124 2.593-1.68 3.747-1.708 3.236-.061 4.585 3.971 4.689 5.574l1.498.45C17.741 3.197 14.686.62 11.764.62 9.02.62 6.49 2.613 5.47 5.535 4.077 9.43 4.991 13.177 6.7 16.174c-.15.195-.24.539-.21.868z"},"TypeScript":{"color":"#3178C6","letter":"TS","path":"M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"},"HTML5":{"color":"#E34F26","letter":"H5","path":"M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"},"CSS3":{"color":"#1572B6","letter":"C3","path":"M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"},"Tailwind":{"color":"#06B6D4","letter":"TW","path":"M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"},"MUI":{"color":"#007FFF","letter":"Mui","path":"M20.229 15.793a.666.666 0 0 0 .244-.243.666.666 0 0 0 .09-.333l.012-3.858a.666.666 0 0 1 .09-.333.666.666 0 0 1 .245-.243L23 9.58a.667.667 0 0 1 .333-.088.667.667 0 0 1 .333.09.667.667 0 0 1 .244.243.666.666 0 0 1 .089.333v7.014a.667.667 0 0 1-.335.578l-7.893 4.534a.666.666 0 0 1-.662 0l-6.194-3.542a.667.667 0 0 1-.246-.244.667.667 0 0 1-.09-.335v-3.537c0-.004.004-.006.008-.004s.008 0 .008-.005v-.004c0-.003.002-.005.004-.007l5.102-2.93c.004-.003.002-.01-.003-.01a.005.005 0 0 1-.004-.002.005.005 0 0 1-.001-.004l.01-3.467a.667.667 0 0 0-.333-.58.667.667 0 0 0-.667 0L8.912 9.799a.667.667 0 0 1-.665 0l-3.804-2.19a.667.667 0 0 0-.999.577v6.267a.667.667 0 0 1-.332.577.666.666 0 0 1-.332.09.667.667 0 0 1-.333-.088L.336 13.825a.667.667 0 0 1-.246-.244.667.667 0 0 1-.09-.336L.019 2.292a.667.667 0 0 1 .998-.577l7.23 4.153a.667.667 0 0 0 .665 0l7.228-4.153a.666.666 0 0 1 .333-.088.666.666 0 0 1 .333.09.667.667 0 0 1 .244.244.667.667 0 0 1 .088.333V13.25c0 .117-.03.232-.089.334a.667.667 0 0 1-.245.244l-3.785 2.18a.667.667 0 0 0-.245.245.666.666 0 0 0-.089.334.667.667 0 0 0 .09.334.666.666 0 0 0 .247.244l2.088 1.189a.67.67 0 0 0 .33.087.667.667 0 0 0 .332-.089l4.457-2.56Zm.438-9.828a.666.666 0 0 0 .09.335.666.666 0 0 0 .248.244.667.667 0 0 0 .67-.008l2.001-1.2a.666.666 0 0 0 .237-.243.667.667 0 0 0 .087-.329V2.32a.667.667 0 0 0-.091-.335.667.667 0 0 0-.584-.33.667.667 0 0 0-.334.094l-2 1.2a.666.666 0 0 0-.238.243.668.668 0 0 0-.086.329v2.445Z"},"Modular CSS":{"color":"#A78BFA","letter":"CM","path":"M19.705 2.147v19.706H0V2.147h19.705ZM.141 21.712h19.423V2.288H.141v19.424Zm2.561-10.444c.428 0 .76.113.996.338.236.225.367.482.393.768h-.446a.926.926 0 0 0-.303-.517c-.15-.128-.362-.191-.635-.191-.333 0-.602.117-.808.352-.204.233-.306.59-.306 1.074 0 .396.092.717.276.964.186.245.462.368.828.368.338 0 .595-.13.771-.389.094-.136.163-.316.21-.538h.446c-.04.356-.172.654-.396.895-.268.29-.63.434-1.086.434-.392 0-.722-.118-.989-.356-.35-.315-.527-.8-.527-1.456 0-.499.132-.907.396-1.226.285-.347.679-.52 1.18-.52Zm2.28 2.38c.01.192.056.348.135.467.152.224.42.336.803.336.172 0 .328-.024.47-.073.272-.095.409-.266.409-.511 0-.184-.058-.315-.173-.393-.116-.077-.299-.144-.547-.2l-.458-.104c-.299-.067-.51-.142-.635-.223-.214-.141-.322-.352-.322-.633 0-.303.105-.553.315-.747.21-.195.508-.292.893-.292.354 0 .655.085.902.257.248.17.372.443.372.82h-.43a.847.847 0 0 0-.147-.417c-.14-.177-.377-.265-.71-.265-.27 0-.465.057-.583.17a.533.533 0 0 0-.177.396c0 .166.07.287.207.364.09.049.295.11.614.184l.474.108c.229.052.405.123.53.214.214.158.321.387.321.687 0 .375-.136.642-.41.803a1.822 1.822 0 0 1-.947.242c-.42 0-.75-.108-.987-.322-.237-.213-.354-.502-.35-.867h.43Zm3.137 0c.011.192.056.348.136.467.152.224.42.336.803.336.171 0 .328-.024.469-.073.273-.095.41-.266.41-.511 0-.184-.058-.315-.173-.393-.117-.077-.3-.144-.548-.2l-.457-.104c-.3-.067-.511-.142-.635-.223-.215-.141-.322-.352-.322-.633 0-.303.105-.553.315-.747.21-.195.508-.292.892-.292.355 0 .655.085.902.257.249.17.373.443.373.82h-.43a.847.847 0 0 0-.148-.417c-.14-.177-.376-.265-.71-.265-.27 0-.464.057-.582.17a.533.533 0 0 0-.177.396c0 .166.069.287.207.364.09.049.295.11.614.184l.474.108c.228.052.404.123.529.214.214.158.322.387.322.687 0 .375-.137.642-.41.803a1.822 1.822 0 0 1-.947.242c-.42 0-.75-.108-.987-.322-.238-.213-.355-.502-.35-.867h.43Zm-6.197 3.6.97 2.857.965-2.857h.648v3.38h-.434v-1.995c0-.07.001-.183.004-.343.003-.16.005-.33.005-.513l-.964 2.85h-.453l-.97-2.85v.104c0 .083 0 .21.004.38.004.168.007.292.007.372v1.994h-.437v-3.379h.655Zm4.743-.091c.597 0 1.038.191 1.325.575.224.299.336.681.336 1.147 0 .505-.128.924-.384 1.259-.3.392-.73.589-1.286.589-.52 0-.929-.172-1.226-.516-.265-.33-.398-.75-.398-1.256 0-.457.113-.848.34-1.173.292-.417.723-.625 1.293-.625Zm.046 3.16c.403 0 .695-.144.874-.432.181-.29.272-.623.272-.999 0-.397-.105-.717-.313-.959-.207-.242-.49-.363-.851-.363-.35 0-.635.12-.856.36-.22.24-.331.594-.331 1.061 0 .375.094.69.283.948.19.256.497.384.922.384Zm3.455-.08c.155 0 .283-.017.382-.049a.84.84 0 0 0 .437-.345c.09-.136.156-.311.196-.524a2 2 0 0 0 .034-.355c0-.418-.083-.743-.25-.975-.166-.231-.434-.347-.803-.347H9.35v2.595h.816ZM8.89 17.247h1.368c.465 0 .825.165 1.081.495.229.297.343.679.343 1.143 0 .36-.067.683-.202.973-.238.512-.647.769-1.226.769H8.89v-3.38Zm3.88 0v2.089c0 .245.046.45.138.612.136.245.367.368.69.368.388 0 .652-.133.791-.398.076-.144.113-.338.113-.582v-2.089h.465v1.898c0 .415-.056.735-.168.96-.206.407-.594.61-1.164.61s-.958-.203-1.162-.61c-.112-.225-.168-.545-.168-.96v-1.898h.465Zm2.899 0Zm.458 0v2.977h1.711v.402h-2.17v-3.379h.459Zm2.208 0h2.463v.414h-2.017v1.026h1.865v.391h-1.865v1.146h2.052v.402h-2.498v-3.379Zm3.402 2.29c.01.19.056.347.135.466.152.224.42.336.803.336.172 0 .328-.025.47-.074.272-.095.409-.265.409-.51 0-.184-.058-.315-.173-.394-.116-.076-.299-.143-.547-.2l-.458-.103c-.299-.068-.51-.142-.635-.223-.215-.141-.322-.352-.322-.633 0-.304.105-.553.315-.748.21-.194.508-.292.893-.292.354 0 .655.086.901.258.249.17.373.443.373.819h-.43a.847.847 0 0 0-.147-.416c-.14-.177-.377-.265-.711-.265-.27 0-.464.057-.582.17a.533.533 0 0 0-.177.396c0 .165.069.287.207.363.09.05.295.11.614.184l.474.108c.228.053.405.124.529.214.215.158.322.388.322.688 0 .374-.136.642-.41.803a1.822 1.822 0 0 1-.947.241c-.42 0-.75-.107-.987-.322-.238-.213-.354-.502-.35-.867h.43Z"},"Node.js":{"color":"#5FA04E","letter":"No","path":"M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"},"Express":{"color":"#9CA3AF","letter":"Ex","path":"M24 18.588a1.529 1.529 0 01-1.895-.72l-3.45-4.771-.5-.667-4.003 5.444a1.466 1.466 0 01-1.802.708l5.158-6.92-4.798-6.251a1.595 1.595 0 011.9.666l3.576 4.83 3.596-4.81a1.435 1.435 0 011.788-.668L21.708 7.9l-2.522 3.283a.666.666 0 000 .994l4.804 6.412zM.002 11.576l.42-2.075c1.154-4.103 5.858-5.81 9.094-3.27 1.895 1.489 2.368 3.597 2.275 5.973H1.116C.943 16.447 4.005 19.009 7.92 17.7a4.078 4.078 0 002.582-2.876c.207-.666.548-.78 1.174-.588a5.417 5.417 0 01-2.589 3.957 6.272 6.272 0 01-7.306-.933 6.575 6.575 0 01-1.64-3.858c0-.235-.08-.455-.134-.666A88.33 88.33 0 010 11.577zm1.127-.286h9.654c-.06-3.076-2.001-5.258-4.59-5.278-2.882-.04-4.944 2.094-5.071 5.264z"},"Spring Boot":{"color":"#6DB33F","letter":"Sb","path":"m23.693 10.7058-4.73-8.1844c-.4094-.7106-1.4166-1.2942-2.2402-1.2942H7.2725c-.819 0-1.8308.5836-2.2402 1.2942L.307 10.7058c-.4095.7106-.4095 1.873 0 2.5837l4.7252 8.189c.4094.7107 1.4166 1.2943 2.2402 1.2943h9.455c.819 0 1.826-.5836 2.2402-1.2942l4.7252-8.189c.4095-.7107.4095-1.8732 0-2.5838zM10.9763 5.7547c0-.5365.4377-.9742.9742-.9742s.9742.4377.9742.9742v5.8217c0 .5366-.4377.9742-.9742.9742s-.9742-.4376-.9742-.9742zm.9742 12.4294c-3.6427 0-6.6077-2.965-6.6077-6.6077.0047-2.0896.993-4.0521 2.6685-5.304a.8657.8657 0 0 1 1.2142.1788.8657.8657 0 0 1-.1788 1.2143c-2.1602 1.6048-2.612 4.6592-1.0072 6.8194 1.6049 2.1603 4.6593 2.612 6.8195 1.0072 1.2378-.9177 1.9673-2.372 1.9673-3.9157a4.8972 4.8972 0 0 0-1.9861-3.925c-.386-.2824-.466-.8284-.1836-1.2143.2824-.386.8283-.466 1.2143-.1835 1.6895 1.2471 2.6826 3.2238 2.6873 5.3228 0 3.6474-2.965 6.6077-6.6077 6.6077z"},"REST APIs":{"color":"#22D3EE","letter":"{}"},"JavaScript":{"color":"#F7DF1E","letter":"JS","path":"M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"},"Java":{"color":"#E76F00","letter":"Jv","path":"M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"},"C++":{"color":"#00599C","letter":"C++","path":"M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"},"C":{"color":"#A8B9CC","letter":"C","path":"M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"},"PostgreSQL":{"color":"#4169E1","letter":"Pg","path":"M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"},"MongoDB":{"color":"#47A248","letter":"M","path":"M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"},"MySQL":{"color":"#4479A1","letter":"My","path":"M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"},"Git":{"color":"#F05032","letter":"Git","path":"M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"},"GitHub":{"color":"#C9D1D9","letter":"Gh","path":"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"},"Docker":{"color":"#2496ED","letter":"Dk","path":"M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"},"AWS":{"color":"#FF9900","letter":"AWS","path":"M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"},"Postman":{"color":"#FF6C37","letter":"Pm","path":"M13.527.099C6.955-.744.942 3.9.099 10.473c-.843 6.572 3.8 12.584 10.373 13.428 6.573.843 12.587-3.801 13.428-10.374C24.744 6.955 20.101.943 13.527.099zm2.471 7.485a.855.855 0 0 0-.593.25l-4.453 4.453-.307-.307-.643-.643c4.389-4.376 5.18-4.418 5.996-3.753zm-4.863 4.861l4.44-4.44a.62.62 0 1 1 .847.903l-4.699 4.125-.588-.588zm.33.694l-1.1.238a.06.06 0 0 1-.067-.032.06.06 0 0 1 .01-.073l.645-.645.512.512zm-2.803-.459l1.172-1.172.879.878-1.979.426a.074.074 0 0 1-.085-.039.072.072 0 0 1 .013-.093zm-3.646 6.058a.076.076 0 0 1-.069-.083.077.077 0 0 1 .022-.046h.002l.946-.946 1.222 1.222-2.123-.147zm2.425-1.256a.228.228 0 0 0-.117.256l.203.865a.125.125 0 0 1-.211.117h-.003l-.934-.934-.294-.295 3.762-3.758 1.82-.393.874.874c-1.255 1.102-2.971 2.201-5.1 3.268zm5.279-3.428h-.002l-.839-.839 4.699-4.125a.952.952 0 0 0 .119-.127c-.148 1.345-2.029 3.245-3.977 5.091zm3.657-6.46l-.003-.002a1.822 1.822 0 0 1 2.459-2.684l-1.61 1.613a.119.119 0 0 0 0 .169l1.247 1.247a1.817 1.817 0 0 1-2.093-.343zm2.578 0a1.714 1.714 0 0 1-.271.218h-.001l-1.207-1.207 1.533-1.533c.661.72.637 1.832-.054 2.522zM18.855 6.05a.143.143 0 0 0-.053.157.416.416 0 0 1-.053.45.14.14 0 0 0 .023.197.141.141 0 0 0 .084.03.14.14 0 0 0 .106-.05.691.691 0 0 0 .087-.751.138.138 0 0 0-.194-.033z"},"Linux":{"color":"#FCC624","letter":"Lx","path":"M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"},"Maven":{"color":"#C71A36","letter":"Mvn","path":"M4.237.001c-.312-.013-.665.072-.828.457-.158.374-.283 1.188-.34 2.276l1.223.591c-.02-.737.007-1.43.076-2.066-.026.299-.056.96.006 2.039.019.342.049.725.088 1.15.002.024.002.047.007.069a45.485 45.485 0 0 0 .309 2.412c.057.368.126.752.195 1.16l-.01.01c.014.01.015.018.014.023l.03.16c.03.162.06.328.093.494l.108.553.056.289a61.72 61.72 0 0 0 .457 2.068c.09.382.186.78.287 1.186.098.386.199.783.309 1.193.096.362.199.735.303 1.117.003.018.012.036.015.055a145.826 145.826 0 0 0 .34 1.185l.049.174c.078.261.158.533.242.805a4.2 4.2 0 0 1-.293-.135l-.19-.654c-.02-.077-.042-.148-.062-.225l-.002-.004-.004-.002c-.087-.3-.17-.607-.257-.916-.023-.087-.044-.173-.069-.263l-.314-1.178c-.1-.381-.194-.765-.29-1.154-.094-.39-.185-.78-.277-1.172-.093-.401-.181-.8-.265-1.203-.085-.396-.161-.798-.24-1.193a50.315 50.315 0 0 1-.211-1.17c-.004-.013-.006-.03-.01-.041l.004-.002c-.057-.386-.116-.77-.174-1.15a60.905 60.905 0 0 1-.154-1.204 27.447 27.447 0 0 1-.172-2.41l-1.22-.59c-.004.074-.01.15-.013.23-.012.294-.02.605-.023.93a45.3 45.3 0 0 0 .006 1.157c.009.37.025.755.045 1.148.02.336.042.675.07 1.022l.002.039.006.004c.003.023.007.05.006.076.033.368.064.739.107 1.115a34.493 34.493 0 0 0 .303 2.125c.01.064.024.131.035.195a23.418 23.418 0 0 0 .547 2.32c.07.237.14.464.21.68.063.182.13.365.194.545.155.422.327.832.512 1.232l.006.004a.318.318 0 0 0 .02.05c.225.485.475.95.755 1.395.01.013.02.033.03.047-.455-.183-1.259-.098-1.253-.097.83.288 1.557.64 2.016 1.175-.183.2-.523.352-.953.477.594.064.924-.039 1.045-.092-.31.26-.483.732-.635 1.24.35-.57.696-.949 1.033-1.094.078.258.162.524.244.788A147.532 147.532 0 0 0 5.157 24a.56.56 0 0 0 .43-.312c.13-.282.83-1.775 1.908-3.875.413 1.303.88 2.679 1.386 4.109a.494.494 0 0 0 .076-.465 103.735 103.735 0 0 1-1.308-3.945c.154-.299.316-.612.484-.932.125.04.255.094.389.155.203.186.352.491.482.84a1.515 1.515 0 0 0-.334-1.098c1.335.258 2.547.09 3.287-.81a3.97 3.97 0 0 0 .192-.258c-.325.304-.682.404-1.313.273.996-.281 1.523-.617 2.035-1.22.12-.145.244-.303.371-.48-.943.722-1.927.822-2.9.493l-.045-.018c.914.02 2.203-.474 3.092-1.189.41-.33.796-.73 1.17-1.21.28-.359.55-.76.82-1.216.234-.393.468-.824.7-1.293a2.83 2.83 0 0 1-.74.137l-.144.008c-.048.002-.093 0-.146.002.885-.198 1.5-.74 1.994-1.447-.24.117-.628.262-1.07.297-.058.006-.12.006-.182.006-.013-.002-.028 0-.047-.002.306-.078.574-.178.81-.309a3.363 3.363 0 0 0 .358-.236c.044-.037.088-.07.13-.106.099-.086.193-.18.28-.287.028-.034.056-.063.08-.098.036-.05.073-.098.104-.146a8.388 8.388 0 0 0 .51-.828c.015-.031.032-.057.046-.088.04-.084.08-.16.11-.227.042-.099.074-.179.092-.238a.515.515 0 0 1-.108.051c-.273.112-.727.187-1.086.201-.004 0-.008 0-.013.004h-.067c.72-.214 1.067-.45 1.422-.818a13.883 13.883 0 0 0 1.154-1.428c.264-.37.505-.738.692-1.072a6.5 6.5 0 0 0 .298-.592c.066-.157.122-.305.172-.45-.466.01-.986.011-1.48 0 .495.01 1.015.007 1.484-.005.5-1.485.063-2.262.063-2.262s-.526-1.212-1.4-.851c-.426.175-1.172.73-2.083 1.56l.514 1.45a17.561 17.561 0 0 1 1.703-1.602c-.257.22-.807.726-1.615 1.644-.256.29-.537.624-.844.997-.017.02-.035.038-.047.06a51.435 51.435 0 0 0-1.666 2.187c-.248.34-.498.704-.765 1.088h-.016c.002.02-.004.028-.01.032l-.101.152c-.104.155-.213.31-.318.47l-.352.534c-.061.09-.124.181-.186.277-.184.282-.367.573-.558.873a97.351 97.351 0 0 0-1.428 2.338 96.866 96.866 0 0 0-1.341 2.343c-.012.017-.02.04-.034.057a197.256 197.256 0 0 0-.668 1.223l-.097.181c-.17.318-.346.642-.52.979 0 .004-.005.008-.006.013-.026.048-.05.093-.072.141-.117.222-.218.424-.45.87a1.352 1.352 0 0 0-.233-.182l.345-.65c.047-.089.096-.177.143-.27l.04-.077.546-1.001.13-.233v-.006l-.001-.006c.169-.31.345-.62.52-.94.051-.087.102-.173.153-.265.224-.395.454-.794.684-1.197a91.685 91.685 0 0 1 2.135-3.504c.247-.386.503-.77.754-1.152.092-.138.182-.272.279-.41a72.9 72.9 0 0 1 .48-.701c.007-.012.019-.024.026-.037h.006c.26-.356.517-.713.773-1.065.278-.373.554-.735.83-1.09a31.075 31.075 0 0 1 1.777-2.075l-.515-1.446c-.06.057-.126.116-.192.178a32.37 32.37 0 0 0-.758.729c-.295.294-.597.606-.912.935a46.032 46.032 0 0 0-1.632 1.838l-.03.033.002.008c-.017.02-.033.044-.054.064-.266.323-.538.649-.801.985a39.105 39.105 0 0 0-1.445 1.95c-.043.06-.085.126-.127.186a26.458 26.458 0 0 0-1.403 2.303c-.13.247-.256.485-.37.715-.096.195-.187.395-.278.591-.21.463-.398.93-.566 1.399l.002.006a.36.36 0 0 0-.026.058c-.108.303-.203.608-.29.914-.14.174-.302.325-.483.46a3.505 3.505 0 0 0-.131-.153 5.148 5.148 0 0 0 .824-2.211 6.4 6.4 0 0 0-.016-1.488c-.046-.4-.126-.82-.238-1.274-.097-.393-.217-.81-.363-1.248-.091.185-.22.367-.379.545l-.086.094c-.029.032-.06.06-.092.094.434-.674.486-1.397.358-2.148a2.722 2.722 0 0 1-.49.85c-.033.038-.072.077-.11.116-.01.007-.019.018-.033.028.144-.24.25-.467.318-.698a1.29 1.29 0 0 0 .04-.146 2.85 2.85 0 0 0 .038-.225l.018-.146a2.11 2.11 0 0 0-.002-.354c-.003-.04-.004-.076-.01-.113-.01-.055-.016-.105-.027-.154a7.416 7.416 0 0 0-.193-.84c-.01-.028-.015-.056-.026-.084-.027-.079-.048-.149-.072-.209a2.1 2.1 0 0 0-.09-.209.455.455 0 0 1-.035.1c-.102.24-.34.57-.557.8-.003.003-.007.005-.007.01l-.04.043c.318-.58.39-.946.385-1.398a12.274 12.274 0 0 0-.16-1.615 10.68 10.68 0 0 0-.232-1.104 5.853 5.853 0 0 0-.18-.558 6.337 6.337 0 0 0-.172-.391 26.18 26.18 0 0 0 .002-.004C5.576.341 4.82.124 4.82.124s-.27-.11-.582-.123zm3.38 15.783l.032.082v.002c-.06.033-.116.067-.178.097-.012.004-.024.012-.039.018a2.41 2.41 0 0 0 .186-.2zm-.603 1.626c.13.136.25.242.354.32l.07.227a1.866 1.866 0 0 0-.246.053l-.03-.098c-.024-.084-.048-.17-.076-.257l-.021-.073zm.26.875a2.34 2.34 0 0 1 .271.01l.07.229a.778.778 0 0 1 .247-.004l-.326.627a127.643 127.643 0 0 1-.262-.862z"},"IntelliJ IDEA":{"color":"#FE315D","letter":"IJ","path":"M0 0v24h24V0zm3.723 3.111h5v1.834h-1.39v6.277h1.39v1.834h-5v-1.834h1.444V4.945H3.723zm11.055 0H17v6.5c0 .612-.055 1.111-.222 1.556-.167.444-.39.777-.723 1.11-.277.279-.666.557-1.11.668a3.933 3.933 0 0 1-1.445.278c-.778 0-1.444-.167-1.944-.445a4.81 4.81 0 0 1-1.279-1.056l1.39-1.555c.277.334.555.555.833.722.277.167.611.278.945.278.389 0 .721-.111 1-.389.221-.278.333-.667.333-1.278zM2.222 19.5h9V21h-9z"},"VS Code":{"color":"#22A7F0","letter":"VSC"},"Claude Code":{"color":"#D97757","letter":"Cl","path":"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"},"Cline":{"color":"#22D3EE","letter":"Cli"},"Prompt Engineering":{"color":"#A78BFA","letter":"Pe"},"AI Automation":{"color":"#34D399","letter":"Ai"},"System Design":{"color":"#F59E0B","letter":"Sd"}};
+Object.assign(skillMeta, {"Python":{"color":"#3776AB","letter":"Py"},"Rust":{"color":"#DEA584","letter":"Rs"},"React Native":{"color":"#61DAFB","letter":"RN"},"Microservices":{"color":"#6DB33F","letter":"µS"},"JWT":{"color":"#D63AFF","letter":"JWT"},"OAuth 2.0":{"color":"#EB5424","letter":"OA"},"SQL Optimization":{"color":"#4D9FE0","letter":"SQL"},"LLM Integration":{"color":"#D97757","letter":"LLM"},"AI Agents":{"color":"#34D399","letter":"Ag"},"Agentic Workflows":{"color":"#A78BFA","letter":"Wf"},"RAG":{"color":"#F472B6","letter":"RAG"},"Embeddings":{"color":"#60A5FA","letter":"Em"},"Vector Search":{"color":"#22D3EE","letter":"Vs"},"CI/CD":{"color":"#F59E0B","letter":"CI"},"GitLab CI":{"color":"#FC6D26","letter":"GL"},"Netlify":{"color":"#00C7B7","letter":"Nf"},"Playwright":{"color":"#2EAD33","letter":"Pw"},"DSA":{"color":"#F59E0B","letter":"DS"},"Design Patterns":{"color":"#FB7185","letter":"DP"},"OOP":{"color":"#38BDF8","letter":"OO"},"Agile / Scrum":{"color":"#34D399","letter":"Sc"}});
+const cats = [{"name":"Frontend","color":"#61DAFB","items":["React","Next.js","React Native","Redux","TypeScript","Tailwind","MUI","HTML5","CSS3"]},{"name":"Backend","color":"#6DB33F","items":["Node.js","Express","Spring Boot","REST APIs","Microservices","JWT","OAuth 2.0"]},{"name":"Languages","color":"#E76F00","items":["JavaScript","Python","Java","C++","C","Rust"]},{"name":"Database","color":"#4D9FE0","items":["PostgreSQL","MongoDB","MySQL","SQL Optimization"]},{"name":"AI & LLM","color":"#A78BFA","items":["LLM Integration","AI Agents","Agentic Workflows","RAG","Embeddings","Vector Search","Prompt Engineering","Claude Code","Cline"]},{"name":"Cloud & DevOps","color":"#FF9900","items":["AWS","Docker","CI/CD","GitLab CI","Git","GitHub","Netlify","Linux","Playwright","Postman"]},{"name":"Concepts","color":"#F472B6","items":["System Design","DSA","Design Patterns","OOP","Agile / Scrum"]}];
+const metaFor = l => skillMeta[l] || {color:'#8B93AB', letter:l.slice(0,2)};
+const skills = cats.flatMap(c => c.items.map(label => ({label, cat:c.name})));
+document.getElementById('skFallback').innerHTML = skills.map(x => `<span style="color:${metaFor(x.label).color}">${esc(x.label)}</span>`).join('');
+const catEl = document.getElementById('cats');
+catEl.innerHTML = cats.map(c => `<button type="button" data-c="${esc(c.name)}" aria-pressed="false"><i style="background:${c.color}"></i>${esc(c.name)}</button>`).join('');
+let focus = null;
+catEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  focus = focus === b.dataset.c ? null : b.dataset.c;
+  catEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === focus)); });
+
+const lum = h => { const n = parseInt(h.slice(1),16); return (.299*((n>>16)&255) + .587*((n>>8)&255) + .114*(n&255))/255; };
+const mixc = (a,b,t) => { const na = parseInt(a.slice(1),16), nb = parseInt(b.slice(1),16); const f = s => Math.round(((na>>s)&255)*(1-t) + ((nb>>s)&255)*t); return '#' + ((1<<24)|(f(16)<<16)|(f(8)<<8)|f(0)).toString(16).slice(1); };
+const boxColor = h => isDay() ? (lum(h) > .82 ? mixc(h, '#12211b', .55) : h) : (lum(h) < .22 ? mixc(h, '#e8f1eb', .45) : h);
+function layout(ctx, label, maxW) {
+  for (let size = 30; size >= 20; size -= 2) {
+    ctx.font = `600 ${size}px Inter, sans-serif`;
+    const lines = []; let cur = '';
+    for (const w of label.split(' ')) { const t = cur ? cur + ' ' + w : w; if (!cur || ctx.measureText(t).width <= maxW) cur = t; else { lines.push(cur); cur = w; } }
+    if (cur) lines.push(cur);
+    if (lines.length <= 2 && lines.every(l => ctx.measureText(l).width <= maxW)) return {lines, size};
+  }
+  return {lines:[label], size:20};
+}
+function tile(label) {
+  const W = 256, H = 120, d = 2, c = document.createElement('canvas'); c.width = W*d; c.height = H*d;
+  const x = c.getContext('2d'); x.scale(d, d);
+  const m = metaFor(label), box = boxColor(m.color);
+  const rr = (X,Y,w,h,r) => { x.beginPath(); if (x.roundRect) x.roundRect(X,Y,w,h,r); else x.rect(X,Y,w,h); };
+  x.fillStyle = isDay() ? '#ffffff' : '#101c17'; x.strokeStyle = box; x.lineWidth = 2.5; rr(3,3,W-6,H-6,18); x.fill(); x.stroke();
+  const BX = 16, BY = H/2 - 28, BS = 56; x.fillStyle = box; rr(BX,BY,BS,BS,14); x.fill();
+  x.fillStyle = lum(box) > .6 ? '#0b1310' : '#ffffff';
+  if (m.path) { const pad = BS*.18, s = (BS - pad*2)/24; x.save(); x.translate(BX+pad, BY+pad); x.scale(s, s); x.fill(new Path2D(m.path)); x.restore(); }
+  else { x.font = '700 24px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(m.letter, BX + BS/2, BY + BS/2 + 1); }
+  x.fillStyle = isDay() ? '#12211b' : '#e8f1eb'; x.textAlign = 'left'; x.textBaseline = 'middle';
+  const {lines, size} = layout(x, label, W - 84 - 14); x.font = `600 ${size}px Inter, sans-serif`;
+  const lh = size + 4, y0 = H/2 + 1 - (lines.length - 1)*lh/2; lines.forEach((l, i) => x.fillText(l, 84, y0 + i*lh));
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.minFilter = THREE.LinearFilter; t.anisotropy = 4; return {t, a:W/H};
+}
+const gc = document.getElementById('globe'), wrap = document.getElementById('globeWrap');
+let gr;
+try { gr = new THREE.WebGLRenderer({canvas:gc, antialias:true, alpha:true}); } catch(e) { document.getElementById('skills').classList.add('no-gl'); }
+if (gr) {
+  gr.setPixelRatio(Math.min(devicePixelRatio, 2)); gr.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .1, 100); cam.position.set(0, 0, 12);
+  const group = new THREE.Group(); scene.add(group);
+  const R = 4.5, n = skills.length, golden = Math.PI*(3 - Math.sqrt(5));
+  const wp = new THREE.Vector3();
+  const sprites = skills.map((sk, i) => {
+    const y = 1 - (i/(n-1))*2, r = Math.sqrt(1 - y*y), th = golden*i;
+    const {t, a} = tile(sk.label);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:t, transparent:true, depthWrite:false}));
+    sp.position.set(Math.cos(th)*r*R, y*R, Math.sin(th)*r*R); sp.scale.set(.8*a, .8, 1); sp.userData = {cat:sk.cat, label:sk.label, s:1};
+    group.add(sp); return sp;
+  });
+  const retile = () => sprites.forEach(sp => { const old = sp.material.map; sp.material.map = tile(sp.userData.label).t; sp.material.needsUpdate = true; if (old) old.dispose(); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(retile);
+  THEME.fns.push(retile);
+  const size = () => { const w = gc.clientWidth, h = gc.clientHeight; if (!w) return; gr.setSize(w, h, false); cam.aspect = w/h; cam.position.z = w/h < .9 ? 13 : 11.6; cam.updateProjectionMatrix(); };
+  new ResizeObserver(size).observe(gc); size();
+  const drag = {on:false, x:0, y:0, id:null}, vel = {x:0, y:.0025}; let resumeAt = 0;
+  wrap.addEventListener('pointerdown', e => { drag.on = true; drag.x = e.clientX; drag.y = e.clientY; drag.id = e.pointerId; wrap.setPointerCapture(e.pointerId); });
+  wrap.addEventListener('pointermove', e => { if (!drag.on) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+    group.rotation.y += dx*.006; group.rotation.x += dy*.006; vel.x = dy*.0006; vel.y = dx*.0012; });
+  const up = () => { if (!drag.on) return; drag.on = false; resumeAt = performance.now() + 5000; };
+  wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up); wrap.addEventListener('lostpointercapture', up);
+  let vis = false; new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(gc);
+  gsap.ticker.add(() => {
+    if (!vis) return;
+    const dr = Math.min(gsap.ticker.deltaRatio(60), 6), ease = k => 1 - Math.pow(1 - k, dr);
+    if (!drag.on) {
+      if (performance.now() >= resumeAt) { vel.x *= Math.pow(.95, dr); vel.y += ((reduce ? 0 : .0025) - vel.y)*ease(.02); }
+      group.rotation.y += vel.y*dr; group.rotation.x += vel.x*dr;
+    }
+    group.rotation.x = Math.max(-1.2, Math.min(1.2, group.rotation.x));
+    sprites.forEach(sp => {
+      sp.getWorldPosition(wp);
+      const depth = Math.max(0, Math.min(1, (wp.z + R)/(2*R)));        // 0 = far side, 1 = facing you
+      const on = !focus || sp.userData.cat === focus;
+      const tgt = (on ? (focus ? 1.22 : 1) : .72) * (.78 + .26*depth);
+      sp.userData.s += (tgt - sp.userData.s)*ease(.15);
+      const a = sp.material.map.image.width/sp.material.map.image.height;
+      sp.scale.set(.8*a*sp.userData.s, .8*sp.userData.s, 1);
+      const op = on ? .1 + .9*Math.min(1, Math.max(0, (depth - .2)/.45)) : .06 + .14*depth;
+      sp.material.opacity += (op - sp.material.opacity)*ease(.2);
+      sp.renderOrder = Math.round(depth*100);
+    });
+    gr.render(scene, cam);
+  });
+}
+}
+
+/* ---------- experience: sticky flipping year ---------- */
+gsap.registerPlugin(ScrollTrigger);
+const yearBox = document.getElementById('yearBox'), yearSub = document.getElementById('yearSub'), ytl = document.getElementById('ytl');
+const subBox = yearSub.parentElement;
+const jobEls = [...document.querySelectorAll('.job')];
+ytl.innerHTML = jobEls.map(j => `<li>${esc(j.dataset.co)} · ${esc(j.dataset.y)}</li>`).join('');
+const ytlItems = [...ytl.children];
+let curJob = -1;
+function swap(box, cls, text, dir) {
+  const old = box.querySelector('.' + cls + ':last-child');
+  box.querySelectorAll('.' + cls).forEach(e => { if (e !== old) e.remove(); });
+  if (old && old.textContent === text) return;
+  if (reduce || !old) { if (old) old.textContent = text; return; }
+  const nw = old.cloneNode(); nw.textContent = text; box.appendChild(nw);
+  gsap.killTweensOf(old);
+  gsap.to(old, {yPercent:-100*dir, opacity:0, duration:.45, ease:'power3.in', onComplete:() => old.remove()});
+  gsap.fromTo(nw, {yPercent:100*dir, opacity:0}, {yPercent:0, opacity:1, duration:.7, ease:'expo.out', delay:.12});
+}
+function pickJob() {
+  const line = innerHeight*.5; let idx = 0;
+  jobEls.forEach((j, i) => { if (j.getBoundingClientRect().top <= line) idx = i; });
+  if (idx === curJob) return;
+  const dir = idx > curJob ? 1 : -1; curJob = idx;
+  const j = jobEls[idx];
+  if (yearBox.querySelector('.yv').textContent !== j.dataset.y || yearBox.children.length > 1) swap(yearBox, 'yv', j.dataset.y, dir);
+  swap(subBox, 'ys', j.dataset.co, dir);
+  ytlItems.forEach((li, i) => li.classList.toggle('on', i === idx));
+}
+yearSub.classList.add('ys');
+addEventListener('scroll', pickJob, {passive:true}); addEventListener('resize', pickJob); pickJob();
+
+/* ---------- projects: pinned sideways gallery ---------- */
+ScrollTrigger.matchMedia({'(min-width: 861px)': () => {
+  if (reduce) return;
+  const track = document.getElementById('ptrack');
+  const dist = () => track.scrollWidth - innerWidth;
+  const tw = gsap.to(track, {x:() => -dist(), ease:'none', scrollTrigger:{trigger:'#projects', start:'top top', end:() => '+=' + dist(), pin:true, scrub:1, invalidateOnRefresh:true,
+    onUpdate: s => gsap.set('#pbar', {scaleX:s.progress})}});
+  gsap.utils.toArray('.card').forEach(c => {
+    gsap.from(c.querySelector('h3'), {yPercent:40, opacity:0, ease:'power2.out', scrollTrigger:{trigger:c, containerAnimation:tw, start:'left 90%', end:'left 50%', scrub:true}});
+    gsap.from(c.querySelector('svg'), {rotate:-12, scale:.8, ease:'none', scrollTrigger:{trigger:c, containerAnimation:tw, start:'left right', end:'right left', scrub:true}});
+  });
+}});
+
+/* ---------- contact: contour field ---------- */
+{
+  const field = document.getElementById('field');
+  let r1;
+  try { r1 = new THREE.WebGLRenderer({canvas:field, antialias:false}); } catch(e) { field.style.display = 'none'; }
+  if (r1) {
+    r1.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    const sc = new THREE.Scene(), cm = new THREE.Camera();
+    const u = {uRes:{value:new THREE.Vector2()}, uT:{value:0}, uM:{value:new THREE.Vector2(-1e4,-1e4)}, uMs:{value:0},
+      uBg:{value:new THREE.Vector3()}, uBg2:{value:new THREE.Vector3()}, uLn:{value:new THREE.Vector3()}, uHot:{value:new THREE.Vector3()}, uVig:{value:1}, uK:{value:1}};
+    onTheme(m => { const d = m === 'light';
+      u.uBg.value.set(...(d ? [.933,.949,.918] : [.043,.075,.063])); u.uBg2.value.set(...(d ? [.878,.918,.870] : [.07,.12,.10]));
+      u.uLn.value.set(...(d ? [.12,.48,.33] : [.72,.96,.82])); u.uHot.value.set(...(d ? [.85,.28,.18] : [1.,.435,.35]));
+      u.uVig.value = d ? 0 : 1; u.uK.value = d ? .8 : 1; });
+    const mat = new THREE.ShaderMaterial({uniforms:u, vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+      fragmentShader:`
+        precision highp float;
+        uniform vec2 uRes; uniform float uT; uniform vec2 uM; uniform float uMs; uniform vec3 uBg; uniform vec3 uBg2; uniform vec3 uLn; uniform vec3 uHot; uniform float uVig; uniform float uK;
+        vec2 hs(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
+        float ns(vec2 p){vec2 i=floor(p),f=fract(p);vec2 w=f*f*(3.-2.*f);
+          return mix(mix(dot(hs(i),f),dot(hs(i+vec2(1,0)),f-vec2(1,0)),w.x),mix(dot(hs(i+vec2(0,1)),f-vec2(0,1)),dot(hs(i+1.),f-1.),w.x),w.y);}
+        float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*ns(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+        void main(){
+          vec2 uv = gl_FragCoord.xy / uRes.y;
+          vec2 m = uM / uRes.y;
+          float d = length(uv - m);
+          float bump = exp(-d*d*10.) * uMs;
+          vec2 q = uv*1.25 + vec2(uT*.025, uT*.012);
+          float h = fbm(q + vec2(fbm(q*1.4 + uT*.03), fbm(q*1.4 - uT*.02))*.7) + bump*.42;
+          float lv = h*24.;
+          float f = fract(lv), fw = fwidth(lv);
+          float line = 1. - smoothstep(0., fw*1.3, min(f, 1.-f));
+          float g = fract(lv/5.), fw5 = fw/5.;
+          float maj = 1. - smoothstep(0., fw5*2.4, min(g, 1.-g));
+          vec3 bg = uBg;
+          vec3 bg2 = uBg2;
+          vec3 col = mix(bg, bg2, smoothstep(-.45,.4,h));
+          vec3 mint = uLn;
+          vec3 coral = uHot;
+          float near = smoothstep(.42, .0, d) * uMs;
+          vec3 lc = mix(mint, coral, near);
+          col = mix(col, lc, (line*(.10 + near*.5) + maj*(.32 + near*.45))*uK);
+          col += coral * bump * .05;
+          col *= mix(1., .75 + .25*smoothstep(0., .5, gl_FragCoord.x/uRes.x), uVig);
+          gl_FragColor = vec4(col, 1.);
+        }`});
+    mat.extensions = {derivatives:true};
+    sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+    const sz = () => { const w = field.clientWidth, h = field.clientHeight; if (!w) return; r1.setSize(w, h, false); u.uRes.value.set(field.width, field.height); };
+    new ResizeObserver(sz).observe(field); sz();
+    const tm = {x:-1e4, y:-1e4};
+    const ct = document.getElementById('contact');
+    ct.addEventListener('pointermove', e => { const r = field.getBoundingClientRect(), pr = r1.getPixelRatio(); tm.x = (e.clientX - r.left)*pr; tm.y = (r.bottom - e.clientY)*pr; if (u.uM.value.x < -1e3) u.uM.value.set(tm.x, tm.y); gsap.to(u.uMs, {value:1, duration:.6, overwrite:true}); });
+    ct.addEventListener('pointerleave', () => gsap.to(u.uMs, {value:0, duration:.8, overwrite:true}));
+    let vis = false;
+    new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(field);
+    const ck = new THREE.Clock();
+    gsap.ticker.add(() => { const dt = ck.getDelta(); if (!vis) return; if (!reduce) u.uT.value += dt;
+      u.uM.value.x += (tm.x - u.uM.value.x)*.08; u.uM.value.y += (tm.y - u.uM.value.y)*.08; r1.render(sc, cm); });
+    if (!reduce) gsap.from('#contact h2, #contact .mail, #contact .ways', {y:50, opacity:0, stagger:.12, duration:1, ease:'expo.out', clearProps:'transform', scrollTrigger:{trigger:'#contact', start:'top 65%'}});
+  }
+}
+
+/* ---------- 3D stack ---------- */
+const canvas = document.getElementById('gl'), scrim = document.getElementById('scrim');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false}); } catch(e) { canvas.style.display='none'; }
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const BG = 0x0b1310, MINT = 0xb8f5d0, CORAL = 0xff6f59;
+  renderer.setClearColor(BG, 1);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(BG, 18, 46);
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+  const hemi = new THREE.HemisphereLight(0xdfffee, 0x0b1310, 0.55); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(6, 14, 8); scene.add(sun);
+  const rim = new THREE.PointLight(CORAL, 1.2, 30); rim.position.set(-8, -6, -4); scene.add(rim);
+
+  const root = new THREE.Group(); scene.add(root);
+  const W = 9, D = 6, SP = 3.4;
+  const names = [['Interface','React · Next.js · React Native · TypeScript'],['Services','Node.js · Express · Spring Boot'],['AI','LLMs · AI agents · RAG · Claude Code'],['Data','PostgreSQL · MongoDB · MySQL'],['Systems','C++ · Docker · AWS · CI/CD']];
+  const slabs = [];
+  const rnd = (a=>()=>(a=(a*16807)%2147483647)/2147483647)(7);
+
+  function label(title, sub) {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
+    const x = c.getContext('2d');
+    x.font = '500 44px "JetBrains Mono", monospace'; const sw = Math.max(x.measureText(sub).width, 520) + 60;
+    const day = isDay();
+    x.fillStyle = day ? 'rgba(255,255,255,.9)' : 'rgba(11,19,16,.82)'; x.beginPath(); if (x.roundRect) x.roundRect(0, 0, Math.min(sw,1024), 236, 28); else x.rect(0,0,Math.min(sw,1024),236); x.fill();
+    x.strokeStyle = day ? 'rgba(31,122,83,.35)' : 'rgba(184,245,208,.35)'; x.lineWidth = 3; x.stroke();
+    x.fillStyle = day ? '#1f7a53' : '#b8f5d0'; x.font = '700 104px "Inter Tight", Inter, sans-serif'; x.fillText(title, 32, 118);
+    x.fillStyle = day ? '#52665b' : '#93a89c'; x.font = '500 44px "JetBrains Mono", monospace'; x.fillText(sub, 34, 192);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+  }
+
+  /* ---------- meaningful layer contents ---------- */
+  const MAT = {};
+  const themed = [];
+  const DAYC = {0x16271f:0xc2d3c6, 0x2b4a3c:0x8aa995, 0x6fae8c:0x3c9468, [MINT]:0x34ad74, 0xffb3a6:0xff917b, 0xdcebe2:0xffffff, 0x0f1d18:0xe4ece5, [CORAL]:0xee563f};
+  const reg = mt => { mt.userData.base = mt.color.getHex(); mt.userData.e = mt.emissiveIntensity; themed.push(mt); return mt; };
+  const M = (c, e = 0, o = 1) => { const k = c + '|' + e + '|' + o; return MAT[k] || (MAT[k] = reg(new THREE.MeshStandardMaterial({color:c, roughness:.5, metalness:.2, emissive:c, emissiveIntensity:e, transparent:o < 1, opacity:o}))); };
+  const BX = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+  const put = (p, geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); p.add(m); return m; };
+  const TOP = .08, C = {dark:0x16271f, mid:0x2b4a3c, green:0x6fae8c, mint:MINT, coral:CORAL, pink:0xffb3a6, paper:0xdcebe2};
+  const FACE = [.66, .47, .26, .12, -.03];
+  const blink = [0, 1, 2].map(() => reg(new THREE.MeshStandardMaterial({color:MINT, emissive:MINT, emissiveIntensity:1})));
+  const tagList = [];
+  function tagTex(text, color) {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), F = '600 46px "Inter Tight", Inter, sans-serif';
+    x.font = F; const w = Math.ceil(x.measureText(text).width) + 100; c.width = w; c.height = 84;
+    const day = isDay(); if (day) color = color === '#ff8a73' ? '#d9472f' : '#1f7a53';
+    x.font = F; x.fillStyle = day ? 'rgba(255,255,255,.94)' : 'rgba(11,19,16,.9)'; x.beginPath(); if (x.roundRect) x.roundRect(2, 2, w - 4, 80, 40); else x.rect(2, 2, w - 4, 80); x.fill();
+    x.globalAlpha = .55; x.strokeStyle = color; x.lineWidth = 3; x.stroke(); x.globalAlpha = 1;
+    x.fillStyle = color; x.beginPath(); x.arc(42, 42, 10, 0, 7); x.fill();
+    x.fillStyle = day ? '#12211b' : '#e6f2ea'; x.textBaseline = 'middle'; x.fillText(text, 66, 44);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return {t, a:w/84};
+  }
+  function tag(list, text, x, y, z, color = '#b8f5d0') {
+    const {t, a} = tagTex(text, color);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:t, transparent:true, opacity:0, depthWrite:false, depthTest:false}));
+    sp.scale.set(.28*a, .28, 1); sp.center.set(.5, 0); sp.position.set(x, y, z); sp.renderOrder = 20; sp.visible = false;
+    sp.userData = {y, text, color}; list.push(sp); tagList.push(sp); return sp;
+  }
+  const retag = () => tagList.forEach(sp => { const old = sp.material.map; const {t, a} = tagTex(sp.userData.text, sp.userData.color); sp.material.map = t; sp.material.needsUpdate = true; sp.scale.set(.28*a, .28, 1); if (old) old.dispose(); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(retag);
+
+  // a standing screen with a title bar; returns where to put its content
+  function screen(p, w, h, x, z, ry, stand = .3) {
+    const s = new THREE.Group(); s.position.set(x, TOP, z); s.rotation.y = ry; p.add(s);
+    if (stand) { put(s, BX(.08, stand, .08), M(C.mid), 0, stand/2, 0); put(s, BX(Math.min(w*.4, .9), .04, .4), M(C.mid), 0, .02, 0); }
+    const y0 = stand + h/2 + .02, f = .05;
+    put(s, BX(w, h, .08), M(C.dark), 0, y0, 0);
+    put(s, BX(w - .08, .14, .02), M(C.mid), 0, y0 + h/2 - .11, f);
+    [C.coral, C.pink, C.green].forEach((c, k) => put(s, BX(.055, .055, .02), M(c, .7), -w/2 + .13 + k*.09, y0 + h/2 - .11, f + .012));
+    return {s, y0, f};
+  }
+
+  const build = {
+    Interface(c, tags, ticks) {
+      const a = FACE[0];
+      // website
+      const b = screen(c, 2.8, 1.7, -1.3, -1.1, a);
+      put(b.s, BX(1.15, .62, .02), M(C.green, .3), -.7, b.y0 + .22, b.f);
+      [.95, .7, .82].forEach((w, k) => put(b.s, BX(w, .06, .02), M(C.paper, .15), .2 + w/2, b.y0 + .44 - k*.13, b.f));
+      put(b.s, BX(.5, .16, .02), M(C.mint, .6), .45, b.y0 + .0, b.f);
+      [C.mid, C.coral, C.mid].forEach((col, k) => put(b.s, BX(.78, .42, .02), M(col, .2), -.9 + k*.9, b.y0 - .5, b.f));
+      // dashboard with live bars
+      const d = screen(c, 2.0, 1.3, 2.0, -1.6, a);
+      const barGeo = BX(.16, 1, .02); barGeo.translate(0, .5, 0);
+      const bars = [0, 1, 2, 3, 4, 5].map(k => put(d.s, barGeo, M(k === 4 ? C.coral : k % 2 ? C.mint : C.green, .45), -.75 + k*.3, d.y0 - .5, d.f));
+      ticks.push(t => bars.forEach((bb, k) => bb.scale.y = .2 + .55*(.5 + .5*Math.sin(t*1.3 + k*.9))));
+      // phone
+      const ph = screen(c, .72, 1.3, 3.85, 1.05, a, .12);
+      [0, 1, 2].forEach(k => put(ph.s, BX(.58, .24, .02), M(k === 0 ? C.green : C.mid, .25), 0, ph.y0 + .3 - k*.3, ph.f));
+      put(ph.s, BX(.5, .12, .02), M(C.mint, .6), 0, ph.y0 - .5, ph.f);
+      // component library on the floor
+      const tops = [C.mint, C.coral, C.green, C.pink, C.mint, C.green, C.coral, C.mint, C.pink, C.green];
+      for (let k = 0; k < 10; k++) {
+        const x = -3.7 + (k % 5)*1.0, z = 1.5 + Math.floor(k/5)*.85;
+        put(c, BX(.82, .08, .52), M(C.dark), x, TOP + .04, z);
+        put(c, BX(k % 3 ? .5 : .26, .03, k % 3 ? .12 : .26), M(tops[k], .45), x, TOP + .095, z);
+      }
+      tag(tags, 'React components', -1.3, 2.35, -1.1);
+      tag(tags, 'Redux state', 2.0, 1.95, -1.6);
+      tag(tags, 'Next.js', 3.85, 1.75, 1.05);
+      tag(tags, 'TypeScript UI kit', -1.7, .45, 1.9);
+    },
+    Services(c, tags, ticks) {
+      const gx = -3.5;
+      put(c, BX(1.0, 1.1, 3.6), M(C.mid), gx, TOP + .55, 0);
+      put(c, BX(.92, .04, 3.5), M(C.coral, .45), gx, TOP + 1.12, 0);
+      for (let k = 0; k < 5; k++) put(c, BX(.02, .1, .5), blink[k % 3], gx + .51, TOP + .75, -1.4 + k*.7);
+      const svc = [[-.4, -1.55, 1.0, '/auth'], [1.7, -1.75, .75, '/orders'], [-.2, 1.25, .7, '/users'], [2.6, .75, 1.25, 'Spring Boot service']];
+      const packets = [];
+      svc.forEach(([x, z, h, name], k) => {
+        put(c, BX(1.1, h, 1.1), M(C.dark), x, TOP + h/2, z);
+        put(c, BX(1.12, .05, 1.12), M(C.green, .35), x, TOP + h + .02, z);
+        [0, 1, 2].forEach(j => put(c, BX(.08, .08, .02), blink[(j + k) % 3], x - .3 + j*.15, TOP + h - .18, z + .56));
+        const x0 = gx + .5, x1 = x - .56, len = x1 - x0;
+        put(c, BX(len, .025, .05), M(C.mint, .5, .7), x0 + len/2, TOP + .02, z);
+        const go = put(c, BX(.13, .13, .13), M(C.mint, 1), x0, TOP + .1, z);
+        const back = put(c, BX(.11, .11, .11), M(C.coral, 1), x1, TOP + .1, z);
+        packets.push({go, back, x0, x1, ph:k*.27});
+        tag(tags, name, x, h + .35, z, k === 3 ? '#ff8a73' : '#b8f5d0');
+      });
+      // message queue
+      put(c, BX(7.6, .04, .42), M(C.dark), .3, TOP + .02, 2.55);
+      const q = [0, 1, 2, 3, 4, 5, 6].map(k => put(c, BX(.26, .26, .26), M(k % 3 ? C.pink : C.coral, .2), 0, TOP + .17, 2.55));
+      ticks.push(t => {
+        packets.forEach(p => { const u = (t*.45 + p.ph) % 1; p.go.position.x = p.x0 + (p.x1 - p.x0)*Math.min(1, u*2); p.go.visible = u < .5; p.back.position.x = p.x1 - (p.x1 - p.x0)*Math.max(0, u*2 - 1); p.back.visible = u >= .5; });
+        q.forEach((b, k) => { b.position.x = -3.4 + ((k/7 + t*.06) % 1)*7.4; });
+      });
+      tag(tags, 'Express API gateway', gx, 1.5, 0);
+      tag(tags, 'Message queue', .3, .5, 2.55);
+    },
+    AI(c, tags, ticks) {
+      const core = new THREE.Group(); core.position.set(.2, TOP + 1.35, -.4); c.add(core);
+      const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(.85, 0), new THREE.MeshBasicMaterial({color:CORAL, wireframe:true, transparent:true, opacity:.8}));
+      const inner = new THREE.Mesh(new THREE.IcosahedronGeometry(.48, 1), M(C.coral, .7));
+      core.add(shell, inner);
+      put(c, new THREE.CylinderGeometry(.6, .8, .24, 6), M(C.mid), .2, TOP + .12, -.4);
+      put(c, new THREE.CylinderGeometry(.035, .035, .55, 8), M(C.pink, .8), .2, TOP + .5, -.4);
+      const ring = new THREE.Group(); ring.position.copy(core.position); ring.rotation.x = .35; c.add(ring);
+      for (let k = 0; k < 10; k++) { const an = k/10*Math.PI*2; put(ring, BX(.12, .12, .12), M(k % 3 ? C.pink : C.mint, .6), Math.cos(an)*1.3, 0, Math.sin(an)*1.3); }
+      // documents in
+      for (let k = 0; k < 5; k++) { const sh = put(c, BX(.9, .03, 1.2), M(C.paper, .05), -3.0, TOP + .03 + k*.07, -1.6); sh.rotation.y = (k % 2 ? .08 : -.06)*k; }
+      [.6, .45, .55, .35].forEach((w, k) => put(c, BX(w, .012, .06), M(C.mid), -3.0 - (.6 - w)/2, TOP + .37, -2.0 + k*.22));
+      // structured fields out
+      const fm = screen(c, 1.7, 1.45, 3.2, -.7, FACE[2]);
+      const fillGeo = BX(.85, .1, .02); fillGeo.translate(.425, 0, 0);
+      const fills = [0, 1, 2, 3].map(k => {
+        put(fm.s, BX(.42, .07, .02), M(C.green, .3), -.55, fm.y0 + .38 - k*.27, fm.f);
+        put(fm.s, BX(.9, .14, .015), M(0x0f1d18), .3, fm.y0 + .38 - k*.27, fm.f);
+        return put(fm.s, fillGeo, M(C.mint, .7), -.13, fm.y0 + .38 - k*.27, fm.f + .01);
+      });
+      // coding assistant terminal
+      const term = screen(c, 1.4, .85, -2.4, 1.9, FACE[2], .15);
+      [[.9, C.mint], [.6, C.coral], [1.0, C.green], [.45, C.mint]].forEach(([w, col], k) => put(term.s, BX(w, .055, .02), M(col, .5), -.6 + w/2, term.y0 + .2 - k*.13, term.f));
+      // flow: document -> model -> fields
+      const path = new THREE.CatmullRomCurve3([new THREE.Vector3(-3.0, .55, -1.6), new THREE.Vector3(-1.5, 1.7, -1.0), new THREE.Vector3(.2, 1.43, -.4), new THREE.Vector3(1.8, 1.8, -.55), new THREE.Vector3(2.7, 1.2, -.6)]);
+      const flow = [0, 1, 2, 3, 4, 5, 6, 7].map(k => put(c, new THREE.SphereGeometry(.07, 10, 8), M(C.pink, 1), 0, 0, 0));
+      const pv = new THREE.Vector3();
+      ticks.push(t => {
+        shell.rotation.y = t*.4; shell.rotation.x = t*.25; inner.rotation.y = -t*.6; ring.rotation.y = t*.5;
+        flow.forEach((m, k) => { const u = (t*.12 + k/8) % 1; path.getPointAt(u, pv); m.position.copy(pv); m.material = u < .5 ? M(C.pink, 1) : M(C.mint, 1); m.visible = Math.abs(u - .5) > .05; });
+        const cyc = (t*.22) % 1;
+        fills.forEach((f, k) => { f.scale.x = Math.max(.001, Math.min(1, cyc*6 - k*1.1)); });
+      });
+      tag(tags, 'Documents in', -3.0, .7, -1.6);
+      tag(tags, 'LLM', .2, 2.45, -.4, '#ff8a73');
+      tag(tags, 'Fields filled', 3.2, 2.2, -.7);
+      tag(tags, 'Claude Code · Playwright', -2.4, 1.4, 1.9);
+    },
+    Data(c, tags, ticks) {
+      const caps = [];
+      [[-2.7, -1.0, 3, C.green, 'PostgreSQL'], [0, -1.6, 2, C.mint, 'MongoDB'], [2.7, -.9, 3, C.coral, 'MySQL']].forEach(([x, z, n, col, name], k) => {
+        const tiers = n, g = new THREE.Group(); g.position.set(x, TOP, z); c.add(g);
+        for (let j = 0; j < tiers; j++) {
+          put(g, new THREE.CylinderGeometry(.75, .75, .38, 40), M(C.mid), 0, .2 + j*.46, 0);
+          const r = put(g, new THREE.TorusGeometry(.75, .022, 8, 48), M(C.mint, .7), 0, .39 + j*.46, 0); r.rotation.x = Math.PI/2;
+        }
+        caps.push(put(g, new THREE.CylinderGeometry(.6, .6, .03, 40), reg(new THREE.MeshStandardMaterial({color:col, emissive:col, emissiveIntensity:.4})), 0, .4 + (tiers - 1)*.46, 0));
+        tag(tags, name, x, .65 + (tiers - 1)*.46, z, col === C.coral ? '#ff8a73' : '#b8f5d0');
+      });
+      // a table: header row + rows, one row being written
+      for (let r = 0; r < 5; r++) for (let k = 0; k < 5; k++) put(c, BX(.62, r ? .05 : .07, .3), r ? M(C.dark) : M(C.coral, .35), -1.4 + k*.7, TOP + .03, .95 + r*.38);
+      const hl = new THREE.Group(); c.add(hl);
+      for (let k = 0; k < 5; k++) put(hl, BX(.62, .07, .3), M(C.mint, .6), -1.4 + k*.7, TOP + .05, 0);
+      ticks.push(t => {
+        const row = 1 + Math.floor(t*.7) % 4, ph = (t*.7) % 1;
+        hl.position.z = .95 + row*.38; hl.children.forEach((m, k) => { m.scale.x = Math.max(.001, Math.min(1, ph*7 - k)); });
+        caps.forEach((cp, k) => cp.material.emissiveIntensity = .3 + .7*Math.max(0, Math.sin(t*2 - k*1.2)));
+      });
+      tag(tags, 'Rows saved in a transaction', 0, .4, 2.6);
+    },
+    Systems(c, tags, ticks) {
+      [-3.5, -2.5].forEach((x, k) => {
+        put(c, BX(.85, 1.9, .8), M(C.dark), x, TOP + .95, -1.3);
+        for (let j = 0; j < 7; j++) { put(c, BX(.66, .05, .02), M(C.mid), x - .05, TOP + .3 + j*.22, -.89); put(c, BX(.05, .05, .02), blink[(j + k) % 3], x + .33, TOP + .3 + j*.22, -.89); }
+      });
+      // chip
+      put(c, BX(1.3, .12, 1.3), M(C.dark), -1.6, TOP + .06, 1.4);
+      put(c, BX(.6, .07, .6), M(C.coral, .45), -1.6, TOP + .15, 1.4);
+      for (let j = 0; j < 6; j++) { const o = -.5 + j*.2;
+        put(c, BX(.07, .03, .2), M(C.paper, .1), -1.6 + o, TOP + .02, 1.4 + .75); put(c, BX(.07, .03, .2), M(C.paper, .1), -1.6 + o, TOP + .02, 1.4 - .75);
+        put(c, BX(.2, .03, .07), M(C.paper, .1), -1.6 + .75, TOP + .02, 1.4 + o); put(c, BX(.2, .03, .07), M(C.paper, .1), -1.6 - .75, TOP + .02, 1.4 + o); }
+      // containers
+      const cont = (x, y, z, col) => { const g = new THREE.Group(); g.position.set(x, TOP + .21 + y*.44, z); c.add(g);
+        put(g, BX(1.1, .42, .48), M(col, .12), 0, 0, 0);
+        for (let j = 0; j < 5; j++) put(g, BX(.03, .36, .5), M(C.dark), -.4 + j*.2, 0, 0);
+        return g; };
+      cont(.6, 0, -1.4, C.coral); cont(1.8, 0, -1.4, C.green); cont(1.2, 1, -1.4, C.mid); cont(.9, 0, -.6, C.pink);
+      const top = cont(1.8, 1, -1.4, C.mint);
+      // cloud
+      const cloud = new THREE.Group(); cloud.position.set(2.9, TOP + 1.9, .6); c.add(cloud);
+      [[0, 0, 0, .45], [.48, -.08, 0, .35], [-.45, -.1, 0, .33], [.15, .25, 0, .33]].forEach(([x, y, z, r]) => put(cloud, new THREE.SphereGeometry(r, 20, 14), M(C.paper, .12, .92), x, y, z));
+      const beam = put(c, new THREE.CylinderGeometry(.025, .025, 1.25, 6), M(C.mint, .8, .7), 2.9, TOP + .95, .6);
+      put(c, BX(.9, .3, .9), M(C.mid), 2.9, TOP + .15, .6);
+      put(c, BX(.92, .04, .92), M(C.mint, .5), 2.9, TOP + .31, .6);
+      ticks.push(t => {
+        top.position.y = TOP + .21 + .44 + .12 + .12*Math.sin(t*1.6);
+        cloud.position.y = TOP + 1.9 + .08*Math.sin(t*.9);
+      });
+      tag(tags, 'Servers', -3.0, 2.25, -1.3);
+      tag(tags, 'Docker containers', 1.3, 1.45, -1.2, '#ff8a73');
+      tag(tags, 'AWS', 2.9, 2.6, .6);
+      tag(tags, 'C · C++ · Java', -1.6, .45, 1.4);
+    },
+  };
+
+  names.forEach(([n, sub], i) => {
+    const g = new THREE.Group();
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(W, 0.16, D), new THREE.MeshStandardMaterial({color:0x0f1d18, roughness:.35, metalness:.6, transparent:true, opacity:.78}));
+    g.add(slab);
+    const isAI = n === 'AI';
+    const edgeMat = new THREE.LineBasicMaterial({color:isAI ? CORAL : MINT, transparent:true, opacity:.35});
+    g.add(new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry), edgeMat));
+    // grid on top
+    const grid = new THREE.GridHelper(W, 18, MINT, MINT); grid.scale.z = D/W; grid.position.y = .09;
+    grid.material.transparent = true; grid.material.opacity = .05; g.add(grid); grid.userData.n = n;
+    // what lives on this layer
+    const content = new THREE.Group(), tags = [], ticks = [];
+    build[n](content, tags, ticks); g.add(content); tags.forEach(tg => g.add(tg));
+    // label lying on the front edge
+    const lp = new THREE.Sprite(new THREE.SpriteMaterial({map:label(n, sub), transparent:true, depthWrite:false, depthTest:false}));
+    lp.scale.set(4.2, 1.05, 1); lp.center.set(0, .5); lp.position.set(W/2 + .9, .2, .6); g.add(lp);
+    root.add(g);
+    slabs.push({g, edgeMat, base:-i*SP, slab, lp, glow:0, ai:isAI, content, tags, ticks, grid, n, sub});
+  });
+
+  // wires & packets
+  const wires = [[-3,-1.5],[ -1, 1.2],[1.6,-.8],[3.2,1.4],[0,-2.1]];
+  const wireMat = new THREE.LineBasicMaterial({color:MINT, transparent:true, opacity:.22});
+  const wireGeo = new THREE.BufferGeometry(); const wp = [];
+  wires.forEach(([x,z]) => { wp.push(x, 0, z, x, -(names.length-1)*SP, z); });
+  wireGeo.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3));
+  const wireLines = new THREE.LineSegments(wireGeo, wireMat); root.add(wireLines);
+
+  const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.25,'rgba(255,255,255,.85)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+  function points(n, color, size) {
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n*3), 3));
+    const p = new THREE.Points(geo, new THREE.PointsMaterial({color, size, map:dot, transparent:true, opacity:.95, depthWrite:false, blending:THREE.AdditiveBlending}));
+    root.add(p); return p;
+  }
+  const amb = points(60, MINT, .22);
+  const ambP = Array.from({length:60}, () => ({w:Math.floor(rnd()*wires.length), t:rnd(), s:.04 + rnd()*.08}));
+  const burst = points(24, CORAL, .7);
+  const burstP = Array.from({length:24}, (_,k) => ({w:k%wires.length, t:-1, d:0, delay:k*.04}));
+  let burstClock = -1, flash = -1;
+
+  // dust
+  let cellsReady = false;
+  const dustGeo = new THREE.BufferGeometry(); const dp = new Float32Array(600*3);
+  for (let k = 0; k < 600; k++) { dp[k*3] = (rnd()-.5)*40; dp[k*3+1] = 6 - rnd()*28; dp[k*3+2] = (rnd()-.5)*30; }
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({color:0x5c7a6c, size:.05, transparent:true, opacity:.6})); scene.add(dust);
+  const slabDay = new THREE.Color(0xf6f9f5), slabNight = new THREE.Color(0x0f1d18), glowDay = new THREE.Color(0xbfead0), glowDayAI = new THREE.Color(0xffd2c8);
+  onTheme(m => {
+    const d = m === 'light', bg = d ? 0xeef2ea : BG;
+    renderer.setClearColor(bg, 1); scene.fog.color.set(bg); scene.fog.near = d ? 26 : 18; scene.fog.far = d ? 80 : 46;
+    hemi.color.set(d ? 0xffffff : 0xdfffee); hemi.groundColor.set(d ? 0xb5c6b9 : 0x0b1310); hemi.intensity = d ? .55 : .55;
+    sun.intensity = d ? .6 : .9; rim.intensity = d ? .35 : 1.2;
+    themed.forEach(mt => { const c = d ? (DAYC[mt.userData.base] ?? mt.userData.base) : mt.userData.base; mt.color.setHex(c); mt.emissive.setHex(c); mt.emissiveIntensity = mt.userData.e*(d ? .12 : 1); mt.userData.dayE = d; });
+    slabs.forEach(s => {
+      const sm = s.slab.material; sm.color.copy(d ? slabDay : slabNight); sm.metalness = d ? .05 : .6; sm.roughness = d ? .7 : .35; sm.opacity = d ? .5 : .78;
+      s.edgeMat.color.setHex(s.ai ? (d ? 0xd9472f : CORAL) : (d ? 0x1f7a53 : MINT));
+      s.grid.material.color.setHex(d ? 0x1f7a53 : MINT); s.grid.material.opacity = d ? .09 : .05;
+      const old = s.lp.material.map; s.lp.material.map = label(s.n, s.sub); s.lp.material.needsUpdate = true; if (old) old.dispose();
+    });
+    retag();
+    wireMat.color.setHex(d ? 0x1f7a53 : MINT); wireMat.opacity = d ? .3 : .22;
+    [amb, burst].forEach((p, k) => { p.material.blending = d ? THREE.NormalBlending : THREE.AdditiveBlending; p.material.color.setHex(k ? (d ? 0xe0452c : CORAL) : (d ? 0x1f7a53 : MINT)); p.material.needsUpdate = true; });
+    dust.material.color.setHex(d ? 0x8fa898 : 0x5c7a6c);
+    if (cellsReady) cells.theme(d);
+  });
+
+  // camera rig, driven by scroll
+  const rig = {cx:14, cy:8.5, cz:19.5, ly:-6.8, sep:.55, spin:-.5, active:-1};
+  const look = new THREE.Vector3();
+  let wide = innerWidth > 860;
+  function resize() {
+    const w = innerWidth, h = innerHeight; wide = w > 860;
+    renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
+    if (cellsReady) cells.size(w, h, wide);
+  }
+  resize(); addEventListener('resize', resize);
+
+  const mouse = {x:0, y:0, tx:0, ty:0};
+  addEventListener('pointermove', e => { mouse.tx = e.clientX/innerWidth - .5; mouse.ty = e.clientY/innerHeight - .5; });
+
+  gsap.registerPlugin(ScrollTrigger);
+  const keys = [
+    {cx:14, cy:8.5, cz:19.5, ly:-6.8, sep:.55, spin:-.5},
+    {cx:9,  cy:5.2, cz:10.6,  ly:0,    sep:1,   spin:-.25},
+    {cx:9,  cy:5.2-SP, cz:10.6, ly:-SP, sep:1, spin:-.05},
+    {cx:9,  cy:5.2-2*SP, cz:10.6, ly:-2*SP, sep:1, spin:.15},
+    {cx:9,  cy:5.2-3*SP, cz:10.6, ly:-3*SP, sep:1, spin:.3},
+    {cx:9,  cy:5.2-4*SP, cz:10.6, ly:-4*SP, sep:1, spin:.45},
+  ];
+  if (!reduce) {
+    const tl = gsap.timeline({scrollTrigger:{trigger:'#stack', start:'top top', end:'bottom bottom', scrub:1.2}});
+    keys.slice(1).forEach(k => tl.to(rig, {...k, ease:'power2.inOut', duration:1}));
+  }
+  ['interface','services','intelligence','data','systems'].forEach((id, i) => {
+    ScrollTrigger.create({trigger:'#'+id, start:'top 60%', end:'bottom 40%', onToggle: s => { if (s.isActive) rig.active = i; else if (rig.active===i) rig.active = -1; mark(id, s.isActive); }});
+    if (reduce) ScrollTrigger.create({trigger:'#'+id, start:'top 60%', onEnter:()=>Object.assign(rig, keys[i+1]), onLeaveBack:()=>Object.assign(rig, keys[i])});
+  });
+  ScrollTrigger.create({trigger:'#interface', start:'top 75%', onEnter:()=>scrim.style.opacity=1, onLeaveBack:()=>scrim.style.opacity=''});
+  ScrollTrigger.create({trigger:'#ai', start:'top 90%', onEnter:()=>{canvas.style.opacity=0;scrim.style.opacity=0}, onLeaveBack:()=>{canvas.style.opacity=1;scrim.style.opacity=1}});
+  ['ai','skills','work','projects','contact'].forEach(id => ScrollTrigger.create({trigger:'#'+id, start:'top 50%', end:'bottom 50%', onToggle:s=>mark(id, s.isActive)}));
+  function mark(id, on) { const a = document.querySelector(`nav a[href="#${id}"]`); if (a) a.classList.toggle('on', on); }
+
+  // reveal copy
+  if (!reduce) {
+    gsap.from('#hero h1', {yPercent:30, opacity:0, duration:1.2, ease:'expo.out', delay:.1});
+    gsap.from('#hero .role, #hero .cta, #hero .req', {y:24, opacity:0, duration:1, stagger:.12, ease:'expo.out', delay:.35});
+    gsap.utils.toArray('.stage:not(#hero) .copy').forEach(el => gsap.from(el.children, {y:40, opacity:0, stagger:.07, duration:.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 80%'}}));
+    gsap.utils.toArray('.job, .ai > div, .edu > div').forEach(el => gsap.from(el, {y:40, opacity:0, duration:.8, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}}));
+  }
+
+  // request demo
+  const logItems = [...document.querySelectorAll('#log li')];
+  document.getElementById('send').addEventListener('click', () => {
+    burstClock = 0; cells.pulse();
+    burstP.forEach(p => { p.t = 0; p.d = 0; });
+    logItems.forEach(li => li.classList.remove('on'));
+    const at = [0, 350, 700, 1050, 2700];
+    clearTimeout(window.__fl);
+    logItems.forEach((li, i) => setTimeout(() => { li.classList.add('on'); flash = i === 4 ? 9 : i; }, at[i]));
+    window.__fl = setTimeout(() => flash = -1, 3300);
+  });
+
+  /* ---------- hero cells (from option 2), drawn with the same renderer ---------- */
+  const cells = (() => {
+    const N = 80, cs = new THREE.Scene();
+    const ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, -400, 400); ocam.position.set(60, 64, 60); ocam.lookAt(0, 0, 0);
+    const geo = new THREE.BoxGeometry(.8, 1, .8); geo.translate(0, .5, 0);
+    const seeds = new Float32Array(N*N); for (let i = 0; i < N*N; i++) seeds[i] = rnd();
+    geo.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seeds, 1));
+    const u = {uT:{value:0}, uRip:{value:[new THREE.Vector3(0,0,-99), new THREE.Vector3(0,0,-99), new THREE.Vector3(0,0,-99)]}, uM:{value:new THREE.Vector3(999,0,999)}, uQ:{value:1}, uSel:{value:0}, uFade:{value:1}, uRes:{value:new THREE.Vector2(1,1)},
+      uSide:{value:new THREE.Vector3(.055,.10,.085)}, uTop:{value:new THREE.Vector3(.09,.17,.14)}, uLiftC:{value:new THREE.Vector3(.72,.96,.82)}, uPickC:{value:new THREE.Vector3(1.,.435,.35)}, uLiftK:{value:.7}, uA:{value:.8}};
+    const mat = new THREE.ShaderMaterial({uniforms:u, transparent:true, depthWrite:true,
+      vertexShader:`
+        uniform float uT; uniform vec3 uRip[3]; uniform vec3 uM; uniform float uQ; uniform float uSel;
+        attribute float aSeed; varying vec3 vN; varying float vLift; varying float vPick; varying float vTop;
+        float h1(float n){ return fract(sin(n)*43758.5453); }
+        void main(){
+          vec3 base = (instanceMatrix * vec4(0.,0.,0.,1.)).xyz;
+          float h = .22 + .16*sin(base.x*.21 + uT*.7)*cos(base.z*.17 + uT*.5) + aSeed*.16;
+          float lift = 0.;
+          for (int i = 0; i < 3; i++) {
+            float age = uT - uRip[i].z; float d = length(base.xz - uRip[i].xy);
+            lift += exp(-pow((d - age*22.)/4., 2.)) * exp(-age*.6) * step(0., age);
+          }
+          float md = length(base.xz - uM.xz); lift += exp(-md*md/30.)*.7;
+          float pick = step(.993, h1(aSeed*311.7 + uQ*17.13)) * uSel;
+          h += lift*1.8 + pick*(1.1 + .5*sin(uT*2. + aSeed*20.));
+          vec3 p = position; p.y *= h;
+          vN = normal; vLift = lift; vPick = pick; vTop = step(.5, normal.y);
+          gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(base + p, 1.);
+        }`,
+      fragmentShader:`
+        uniform float uFade; uniform vec2 uRes; uniform vec3 uSide; uniform vec3 uTop; uniform vec3 uLiftC; uniform vec3 uPickC; uniform float uLiftK; uniform float uA;
+        varying vec3 vN; varying float vLift; varying float vPick; varying float vTop;
+        void main(){
+          vec3 L = normalize(vec3(.4, 1., .25));
+          float dif = .55 + .45*max(dot(vN, L), 0.);
+          vec3 side = uSide, top = uTop;
+          vec3 c = mix(side, top, vTop) * dif;
+          c = mix(c, uLiftC*dif*uLiftK, clamp(vLift*.5, 0., .5));
+          c = mix(c, uPickC*(.5 + .2*dif + (1. - uLiftK)*.5), vPick*.85);
+          vec2 q = gl_FragCoord.xy / uRes;
+          float edge = smoothstep(1., .62, q.x) * smoothstep(0., .18, q.y) * smoothstep(1., .82, q.y);
+          gl_FragColor = vec4(c, edge * uFade * uA);
+        }`});
+    const mesh = new THREE.InstancedMesh(geo, mat, N*N); mesh.frustumCulled = false;
+    const m4 = new THREE.Matrix4();
+    for (let x = 0, k = 0; x < N; x++) for (let z = 0; z < N; z++, k++) { m4.makeTranslation(x - N/2, 0, z - N/2); mesh.setMatrixAt(k, m4); }
+    cs.add(mesh);
+    let ri = 0, regionW = 1, regionH = 1;
+    const ripple = (x, z) => { u.uRip.value[ri++ % 3].set(x, z, u.uT.value); };
+    const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0,1,0), 0), hit = new THREE.Vector3();
+    const hero = document.getElementById('hero');
+    hero.addEventListener('pointermove', e => {
+      if (e.clientX > regionW) { u.uM.value.set(999, 0, 999); return; }
+      ndc.set(e.clientX/regionW*2 - 1, -(e.clientY/regionH)*2 + 1); ray.setFromCamera(ndc, ocam);
+      if (ray.ray.intersectPlane(plane, hit)) u.uM.value.copy(hit);
+    });
+    hero.addEventListener('pointerleave', () => u.uM.value.set(999, 0, 999));
+    hero.addEventListener('click', e => {
+      if (e.clientX > regionW || e.target.closest('a,button')) return;
+      ndc.set(e.clientX/regionW*2 - 1, -(e.clientY/regionH)*2 + 1); ray.setFromCamera(ndc, ocam);
+      if (ray.ray.intersectPlane(plane, hit)) ripple(hit.x, hit.z);
+    });
+    return {
+      theme(d) {
+        u.uSide.value.set(...(d ? [.86,.905,.875] : [.055,.10,.085])); u.uTop.value.set(...(d ? [.935,.96,.94] : [.09,.17,.14]));
+        u.uLiftC.value.set(...(d ? [.16,.58,.38] : [.72,.96,.82])); u.uPickC.value.set(...(d ? [1.,.48,.38] : [1.,.435,.35])); u.uLiftK.value = d ? 1 : .7; u.uA.value = d ? .32 : .8;
+      },
+      size(w, h, wideNow) {
+        regionW = wideNow ? w*.6 : w; regionH = h;
+        const s = 22, a = regionW/regionH; ocam.left = -s*a; ocam.right = s*a; ocam.top = s; ocam.bottom = -s; ocam.updateProjectionMatrix();
+      },
+      pulse() { u.uQ.value = 1 + Math.floor(rnd()*9);
+        gsap.killTweensOf(u.uSel); gsap.timeline().fromTo(u.uSel, {value:0}, {value:1, duration:1, ease:'expo.out'}).to(u.uSel, {value:0, duration:1.6, ease:'power2.inOut'}, '+=1.6'); },
+      render(dt, w, h) {
+        const fade = Math.max(0, 1 - scrollY/(innerHeight*.75));
+        u.uFade.value = fade; if (fade <= 0) return;
+        if (!reduce) u.uT.value += dt;
+        const pr = renderer.getPixelRatio(); u.uRes.value.set(regionW*pr, regionH*pr);
+        renderer.setViewport(0, 0, regionW, regionH); renderer.setScissor(0, 0, regionW, regionH); renderer.setScissorTest(true);
+        renderer.render(cs, ocam);
+        renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); renderer.clearDepth();
+      },
+    };
+  })();
+  cellsReady = true; cells.size(innerWidth, innerHeight, wide); cells.theme(isDay());
+
+  const clock = new THREE.Clock();
+  const pos3 = (arr, k, x, y, z) => { arr[k*3] = x; arr[k*3+1] = y; arr[k*3+2] = z; };
+  function frame() {
+    const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+    mouse.x += (mouse.tx - mouse.x)*.05; mouse.y += (mouse.ty - mouse.y)*.05;
+    slabs.forEach((s, i) => {
+      const y = s.base*rig.sep;
+      s.g.position.y = y + (reduce ? 0 : Math.sin(t*.8 + i)*.06);
+      const lit = flash === 9 || flash === i ? 1 : 0;
+      s.glow += (lit - s.glow)*.12;
+      if (isDay()) { s.slab.material.emissive.setRGB(0, 0, 0); s.slab.material.color.copy(slabDay).lerp(s.ai ? glowDayAI : glowDay, s.glow); }
+      else if (s.ai) s.slab.material.emissive.setRGB(1*s.glow, .42*s.glow, .34*s.glow); else s.slab.material.emissive.setRGB(.45*s.glow, .9*s.glow, .6*s.glow);
+      s.lp.material.opacity = flash >= 0 ? .3 + .7*s.glow : 1;
+      const target = flash === 9 ? 1 : flash === i ? 1 : (flash >= 0 ? .12 : rig.active === -1 ? .35 : (rig.active === i ? 1 : .15));
+      s.edgeMat.opacity += (target - s.edgeMat.opacity)*.08;
+      s.lp.visible = wide;
+      s.content.scale.y = rig.sep;
+      const tv = rig.sep > .9 && (flash === i || (flash < 0 && rig.active === i)) ? 1 : 0;
+      s.tags.forEach(tg => { tg.material.opacity += (tv - tg.material.opacity)*.1; tg.visible = tg.material.opacity > .02; tg.position.y = tg.userData.y*rig.sep; });
+      if (!reduce) s.ticks.forEach(f => f(t));
+    });
+    blink.forEach((m, k) => m.emissiveIntensity = reduce ? 1 : (Math.sin(t*3 + k*2.1) > .1 ? 1.3 : .15));
+    const bottom = -(names.length-1)*SP*rig.sep;
+    wireLines.scale.y = rig.sep;
+    // ambient packets
+    const a = amb.geometry.attributes.position.array;
+    ambP.forEach((p, k) => { if (!reduce) p.t = (p.t + p.s*dt) % 1; const [x,z] = wires[p.w]; pos3(a, k, x, p.t*bottom, z); });
+    amb.geometry.attributes.position.needsUpdate = true;
+    // burst: down then up
+    const b = burst.geometry.attributes.position.array;
+    if (burstClock >= 0) {
+      burstClock += dt;
+      burstP.forEach((p, k) => {
+        const lt = Math.max(0, burstClock - p.delay), u = lt/1.4; // 1.4s down, 1.4s up
+        const f = u < 1 ? u : Math.max(0, 2 - u);
+        const [x,z] = wires[p.w];
+        pos3(b, k, x, u > 2 ? 999 : f*bottom, z);
+      });
+      if (burstClock > 3.4) burstClock = -1;
+    } else burstP.forEach((p,k) => pos3(b, k, 0, 999, 0));
+    burst.geometry.attributes.position.needsUpdate = true;
+
+    const off = wide ? 4.2 + 2.4*Math.min(1, Math.max(0, (1 - rig.sep)/.45)) : 0;
+    root.position.x = off; root.rotation.y = rig.spin + mouse.x*.25;
+    camera.position.set(rig.cx + off*.4, rig.cy - mouse.y*1.2, rig.cz);
+    look.set(off*.25, rig.ly*rig.sep, 0);
+    if (!wide) { const k = Math.min(2.2, 1.2/camera.aspect); camera.position.sub(look).multiplyScalar(k).add(look); }
+    camera.lookAt(look);
+    if (canvas.style.opacity !== '0') {
+      renderer.autoClear = false; renderer.clear();
+      cells.render(dt, innerWidth, innerHeight);
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(frame);
+  }
+  // wait for fonts so the labels render with the right face
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    slabs.forEach((s, i) => { const lp = s.g.children[s.g.children.length-1]; lp.material.map = label(...names[i]); lp.material.needsUpdate = true; });
+  });
+  frame();
+}
+
+/* ---------- day / night: a sky that actually turns ---------- */
+{
+  const btn = document.getElementById('themeBtn'), sky = document.getElementById('sky'), cx = sky.getContext('2d');
+  const sync = () => { const d = isDay(); btn.setAttribute('aria-checked', String(!d)); btn.setAttribute('aria-label', d ? 'Switch to night theme' : 'Switch to day theme'); };
+  THEME.fns.push(sync); sync();
+
+  let W = 0, H = 0, HZ = 0, trees = [], homes = [];
+  const rr = (a => () => (a = (a*16807) % 2147483647)/2147483647)(23);
+  const stars = Array.from({length:240}, () => ({x:rr(), y:Math.pow(rr(), 1.3)*.74, r:rr() < .07 ? 1.4 + rr()*.9 : .45 + rr()*.8, tw:1.5 + rr()*3.5, ph:rr()*6.3, c:rr() < .12 ? '255,220,190' : rr() < .25 ? '205,222,255' : '255,255,255'}));
+  // a faint milky way band
+  const band = Array.from({length:420}, () => { const t = rr(), g = (rr() + rr() + rr() - 1.5)*.07; return {x:t, y:.06 + t*.42 + g, r:.25 + rr()*.55, a:.25 + rr()*.5}; });
+  const birds = Array.from({length:6}, (_, k) => ({x:-.1 - k*.035 - rr()*.03, y:.3 + (k % 3)*.03 + rr()*.02, s:.7 + rr()*.5, ph:rr()*6}));
+  const cloudDefs = [[.12, .2, 1.1, .010], [.55, .12, 1.45, .006], [.78, .3, .95, .012], [.32, .36, .8, .009], [.9, .14, 1.0, .007], [.05, .44, .7, .011]];
+
+  function cloudSprite(seed) {
+    const w = 420, h = 170, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+    let s = seed; const r = () => (s = (s*16807) % 2147483647)/2147483647;
+    for (let i = 0; i < 34; i++) {
+      const u = .12 + r()*.76, px = w*u, py = h*(.62 - Math.sin(u*Math.PI)*.26 + (r() - .5)*.12), pr = h*(.14 + r()*.2)*(.6 + Math.sin(u*Math.PI)*.6);
+      const g = x.createRadialGradient(px, py, 0, px, py, pr); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.55, 'rgba(255,255,255,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.beginPath(); x.arc(px, py, pr, 0, 7); x.fill();
+    }
+    return c;
+  }
+  const clouds = cloudDefs.map((d, k) => ({d, img:cloudSprite(1234 + k*977), work:document.createElement('canvas')}));
+  clouds.forEach(c => { c.work.width = c.img.width; c.work.height = c.img.height; });
+
+  // moon surface, drawn once
+  const moonTex = (() => {
+    const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d');
+    const g = x.createRadialGradient(S*.42, S*.38, S*.05, S/2, S/2, S/2); g.addColorStop(0, '#fbf8ef'); g.addColorStop(.7, '#ddd9cf'); g.addColorStop(1, '#b4b2ad');
+    x.fillStyle = g; x.beginPath(); x.arc(S/2, S/2, S/2, 0, 7); x.fill();
+    x.save(); x.beginPath(); x.arc(S/2, S/2, S/2, 0, 7); x.clip();
+    [[.36, .34, .2], [.6, .3, .13], [.55, .58, .17], [.3, .62, .1]].forEach(([u, v, r]) => { const m = x.createRadialGradient(S*u, S*v, 0, S*u, S*v, S*r); m.addColorStop(0, 'rgba(120,122,130,.42)'); m.addColorStop(1, 'rgba(120,122,130,0)'); x.fillStyle = m; x.beginPath(); x.arc(S*u, S*v, S*r, 0, 7); x.fill(); });
+    let s = 99; const r = () => (s = (s*16807) % 2147483647)/2147483647;
+    for (let i = 0; i < 26; i++) { const px = S*r(), py = S*r(), pr = S*(.012 + r()*.04);
+      x.fillStyle = 'rgba(110,110,118,.35)'; x.beginPath(); x.arc(px, py, pr, 0, 7); x.fill();
+      x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 1; x.beginPath(); x.arc(px - pr*.15, py - pr*.15, pr, Math.PI*.9, Math.PI*1.7); x.stroke(); }
+    const limb = x.createRadialGradient(S/2, S/2, S*.3, S/2, S/2, S/2); limb.addColorStop(0, 'rgba(0,0,0,0)'); limb.addColorStop(1, 'rgba(40,40,60,.35)'); x.fillStyle = limb; x.fillRect(0, 0, S, S);
+    x.restore(); return c;
+  })();
+
+  const hill = (x, k) => { const b = [.795, .835, .9][k]*H, a = [.035, .05, .06][k]*H;
+    return b - a*(Math.sin(x*.0021*(k + 1) + k*1.7)*.6 + Math.sin(x*.0057 + k*3.1)*.3 + Math.sin(x*.013 + k)*.1); };
+  function size() {
+    const pr = Math.min(devicePixelRatio, 1.75); W = innerWidth; H = innerHeight; HZ = H*.8;
+    sky.width = Math.round(W*pr); sky.height = Math.round(H*pr); cx.setTransform(pr, 0, 0, pr, 0, 0);
+    trees = []; for (let x = 0; x < W; x += 9 + rr()*16) if (rr() < .5) trees.push([x, 9 + rr()*20, 4 + rr()*5]);
+    homes = []; for (let k = 0; k < 11; k++) { const x = rr()*W; homes.push([x, hill(x, 1) + 6 + rr()*14, rr()*6]); }
+  }
+
+  // colour helpers
+  const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const lerp = (a, b, t) => a + (b - a)*t, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const mixA = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+  const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+  // sky colour by sun elevation: [elevation, zenith, middle, horizon]
+  const KEYS = [[-1, '#02050b', '#060d1a', '#0b1626'], [-.32, '#040914', '#0b1830', '#15243c'], [-.14, '#0c1434', '#2b2a58', '#5b3a5c'],
+    [-.04, '#1b275a', '#74496e', '#ee7448'], [.04, '#38579a', '#c88878', '#ffac62'], [.17, '#4b8bd3', '#9ac6ee', '#ffe0b4'], [.45, '#3d88d6', '#8ac2f2', '#d4ebff'], [1, '#2e7ed3', '#7cb9ef', '#cde7ff']]
+    .map(([e, a, b, c]) => [e, hx(a), hx(b), hx(c)]);
+  const skyAt = e => { e = cl(e, -1, 1); let i = 0; while (i < KEYS.length - 2 && e > KEYS[i + 1][0]) i++;
+    const A = KEYS[i], B = KEYS[i + 1], t = cl((e - A[0])/(B[0] - A[0])); return [mixA(A[1], B[1], t), mixA(A[2], B[2], t), mixA(A[3], B[3], t)]; };
+
+  // arc: angle 0 = straight up, negative = east (rising, left), positive = west (setting, right)
+  const HIGH = -10, SET = 98, RISE = -98;
+  const pos = deg => { const a = deg*Math.PI/180, py = H*1.04, ry = H*.82, rx = W*.42; const x = W*.5 + rx*Math.sin(a), y = py - ry*Math.cos(a); return {x, y, e:(HZ - y)/(HZ - (py - ry))}; };
+
+  // the sun moves at one steady speed over the lower part of its arc (afternoon to deep night, or the mirror),
+  // so the golden hour gets a real share of the switch without any speeding up or slowing down
+  const FROM = 35, TO = 95;
+  const st = {ent:0, arc:0, rev:0, hold:0}; let job = null, ox = 0, oy = 0;
+
+  function draw() {
+    if (!job) return;
+    const t = performance.now()/1000, night = job.to === 'dark', a = st.arc;
+    const sunDeg = night ? lerp(FROM, TO, a) : lerp(-TO, -FROM, a), moonDeg = night ? lerp(-TO, -FROM, a) : lerp(FROM, TO, a); // the moon rises as the sun sets, and sets as it rises
+    const S = pos(sunDeg), Mn = pos(moonDeg), e = S.e;
+    const nf = cl((-e - .02)/.22), df = cl((e - .03)/.2), gold = Math.exp(-Math.pow((e - .02)/.13, 2)), orb = Math.max(46, Math.min(W, H)*.065);
+    const [zen, mid, hor] = skyAt(e);
+    cx.save(); cx.clearRect(0, 0, W, H);
+    // enter: the sky opens out of the switch
+    if (st.ent < 1) { cx.beginPath(); cx.arc(ox, oy, st.ent*Math.hypot(W, H), 0, 7); cx.clip(); }
+    const g = cx.createLinearGradient(0, 0, 0, HZ); g.addColorStop(0, rgb(zen)); g.addColorStop(.62, rgb(mid)); g.addColorStop(1, rgb(hor));
+    cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    // stars + milky way
+    if (nf > 0) {
+      band.forEach(b => { cx.fillStyle = `rgba(220,228,255,${b.a*nf*.45})`; cx.fillRect(b.x*W, b.y*H, b.r, b.r); });
+      stars.forEach(s => { const y = s.y*H, fade = cl((HZ - 40 - y)/(H*.25)), tw = .55 + .45*Math.sin(t*s.tw + s.ph);
+        const al = nf*fade*tw; if (al < .02) return; cx.fillStyle = `rgba(${s.c},${al})`; cx.beginPath(); cx.arc(s.x*W, y, s.r, 0, 7); cx.fill();
+        if (s.r > 1.4) { cx.fillStyle = `rgba(${s.c},${al*.18})`; cx.beginPath(); cx.arc(s.x*W, y, s.r*3.2, 0, 7); cx.fill(); } });
+    }
+    // shooting stars streak across while dusk turns to night
+    if (night) {
+      if (a > .6 && job.nightAt == null) job.nightAt = t;
+      const dk = Math.max(.45, cl((.22 - e)/.3));
+      if (job.nightAt != null) [[0, .14, .18, .3, .7], [.32, .08, .52, .24, .62], [.66, .24, .3, .34, .6]].forEach(([d0, y0, x0, ang, dur]) => { const u = (t - job.nightAt - d0)/dur; if (u < 0 || u > 1) return;
+        const sx = W*x0 + u*W*.34, sy = H*y0 + u*W*.34*ang, L = 260*(1 - Math.abs(u - .4)), al = Math.min(1, Math.sin(u*Math.PI)*1.4)*dk;
+        cx.save(); cx.globalCompositeOperation = 'lighter'; const hg = cx.createRadialGradient(sx, sy, 0, sx, sy, 14); hg.addColorStop(0, `rgba(210,228,255,${.55*al})`); hg.addColorStop(1, 'rgba(210,228,255,0)'); cx.fillStyle = hg; cx.beginPath(); cx.arc(sx, sy, 14, 0, 7); cx.fill(); cx.restore();
+        cx.lineCap = 'round'; cx.lineWidth = 2.2;
+        const sg = cx.createLinearGradient(sx - L, sy - L*ang, sx, sy); sg.addColorStop(0, 'rgba(200,220,255,0)'); sg.addColorStop(1, `rgba(235,242,255,${al})`);
+        cx.strokeStyle = sg; cx.beginPath(); cx.moveTo(sx - L, sy - L*ang); cx.lineTo(sx, sy); cx.stroke();
+        cx.fillStyle = `rgba(255,255,255,${al})`; cx.beginPath(); cx.arc(sx, sy, 2.2, 0, 7); cx.fill(); });
+    }
+    cx.globalCompositeOperation = 'lighter';
+    // atmosphere around the sun, and the sunset band along the horizon
+    if (e > -.25) {
+      const warm = mixA([255, 246, 225], [255, 128, 54], cl(1 - e/.35)), vis = cl((e + .25)/.3);
+      const ag = cx.createRadialGradient(S.x, S.y, 0, S.x, S.y, H*(.55 + gold*.5)); ag.addColorStop(0, rgb(warm, .55*vis)); ag.addColorStop(.25, rgb(warm, .2*vis)); ag.addColorStop(1, rgb(warm, 0));
+      cx.fillStyle = ag; cx.fillRect(0, 0, W, H);
+      if (gold > .02) { cx.save(); cx.translate(S.x, HZ); cx.scale(1, .28); const bg = cx.createRadialGradient(0, 0, 0, 0, 0, W*.7);
+        bg.addColorStop(0, `rgba(255,140,70,${.75*gold})`); bg.addColorStop(.4, `rgba(255,95,80,${.3*gold})`); bg.addColorStop(1, 'rgba(255,90,80,0)'); cx.fillStyle = bg; cx.fillRect(-W*1.5, -H*4, W*3, H*8); cx.restore(); }
+    }
+    // moon glow
+    if (Mn.e > -.1) { const mg = cx.createRadialGradient(Mn.x, Mn.y, orb*.3, Mn.x, Mn.y, orb*4); mg.addColorStop(0, `rgba(190,210,255,${.3*(.3 + .7*nf)})`); mg.addColorStop(1, 'rgba(190,210,255,0)'); cx.fillStyle = mg; cx.fillRect(0, 0, W, H); }
+    cx.globalCompositeOperation = 'source-over';
+    // sun disc: whiter high up, deep orange and squashed at the horizon
+    const sunDisc = k => {
+      const low = cl(1 - S.e/.25), core = mixA([255, 252, 236], [255, 120, 50], low), rim = mixA([255, 214, 120], [235, 70, 40], low);
+      cx.save(); cx.globalAlpha = k; cx.translate(S.x, S.y); cx.scale(1, 1 - .14*cl(1 - S.e/.06));
+      const sd = cx.createRadialGradient(0, 0, 0, 0, 0, orb*.62); sd.addColorStop(0, rgb(core)); sd.addColorStop(.8, rgb(mixA(core, rim, .5))); sd.addColorStop(1, rgb(rim, .9));
+      const bl = cx.createRadialGradient(0, 0, orb*.5, 0, 0, orb*1.9); bl.addColorStop(0, rgb(mixA([255,255,250], core, low), .85)); bl.addColorStop(.35, rgb(core, .28)); bl.addColorStop(1, rgb(core, 0));
+      cx.fillStyle = bl; cx.beginPath(); cx.arc(0, 0, orb*1.9, 0, 7); cx.fill();
+      cx.fillStyle = sd; cx.beginPath(); cx.arc(0, 0, orb*.6, 0, 7); cx.fill(); cx.restore();
+    };
+    if (S.e > -.12) {
+      sunDisc(1);
+      // faint lens ghosts towards the centre of the view
+      if (df > 0) { cx.globalCompositeOperation = 'lighter'; [[.35, .12], [.6, .07], [.85, .2]].forEach(([k, r], i) => { const gx = lerp(S.x, W - S.x, k), gy = lerp(S.y, H - S.y, k);
+        cx.fillStyle = `rgba(${i === 1 ? '140,200,255' : '255,220,170'},${.03*df})`; cx.beginPath(); cx.arc(gx, gy, orb*r*4, 0, 7); cx.fill(); }); cx.globalCompositeOperation = 'source-over'; }
+    }
+    // moon disc: dimmer against a bright sky, warmer near the horizon
+    const moonDisc = k => { const mr = orb*.5; cx.save(); cx.globalAlpha = (.35 + .65*cl(nf + .2*(1 - df)))*k; cx.translate(Mn.x, Mn.y); cx.scale(1, 1 - .1*cl(1 - Mn.e/.06));
+      cx.drawImage(moonTex, -mr, -mr, mr*2, mr*2);
+      const warm = cl(1 - Mn.e/.2); if (warm > 0) { cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = `rgba(255,170,90,${.35*warm})`; cx.beginPath(); cx.arc(0, 0, mr, 0, 7); cx.fill(); }
+      cx.restore(); };
+    if (Mn.e > -.12) moonDisc(1);
+    // clouds, lit by the sun: white by day, gold-pink at sunset, slate at night
+    const lit = mixA(mixA([255, 255, 255], [255, 178, 130], gold), [70, 84, 112], nf), shade = mixA(mixA([200, 214, 232], [120, 80, 120], gold), [22, 28, 44], nf);
+    clouds.forEach(c => { const [x0, y0, sc, sp] = c.d, img = c.img, w = img.width*sc*(W/1440), h = img.height*sc*(W/1440);
+      const x = ((x0 + t*sp*.4 + a*sp*6) % 1.25 - .12)*W, y = y0*H, k = c.work.getContext('2d');
+      k.globalCompositeOperation = 'source-over'; k.clearRect(0, 0, img.width, img.height); k.drawImage(img, 0, 0);
+      k.globalCompositeOperation = 'source-atop'; const cg = k.createLinearGradient(0, 0, 0, img.height); cg.addColorStop(0, rgb(lit)); cg.addColorStop(1, rgb(shade)); k.fillStyle = cg; k.fillRect(0, 0, img.width, img.height);
+      cx.globalAlpha = .55 + .4*(1 - nf); cx.drawImage(c.work, x, y, w, h); cx.globalAlpha = 1; });
+    // the sun and moon glow through any cloud in front: a cloud can veil them, never hide them
+    if (S.e > -.12) sunDisc(.62);
+    if (Mn.e > -.12) moonDisc(.58);
+    // birds while it is day
+    if (df > .05) { cx.strokeStyle = `rgba(32,44,40,${.75*df})`; cx.lineWidth = 1.6; cx.lineCap = 'round';
+      birds.forEach(b => { const bx = ((b.x + a*.55 + t*.02) % 1.2)*W, by = b.y*H + Math.sin(t*1.3 + b.ph)*6, s = 9*b.s*(W/1440 + .3), f = Math.sin(t*9 + b.ph)*.6;
+        cx.beginPath(); cx.moveTo(bx - s, by - s*f*.6); cx.quadraticCurveTo(bx - s*.45, by - s*(.35 + f*.4), bx, by); cx.quadraticCurveTo(bx + s*.45, by - s*(.35 + f*.4), bx + s, by - s*f*.6); cx.stroke(); }); }
+    // hills, with distance haze; trees on the near ridge; a few windows at night
+    const dayH = [[150, 186, 160], [104, 152, 118], [58, 104, 78]], nightH = [[16, 30, 30], [12, 23, 22], [8, 15, 14]], duskH = [[106, 82, 112], [72, 56, 84], [40, 32, 52]];
+    [0, 1, 2].forEach(k => { let c = mixA(dayH[k], duskH[k], gold*.75); c = mixA(c, nightH[k], nf); c = mixA(c, hor, [.45, .22, .06][k]*(1 - nf*.6));
+      cx.fillStyle = rgb(c); cx.beginPath(); cx.moveTo(0, H); for (let x = 0; x <= W + 8; x += 8) cx.lineTo(x, hill(x, k)); cx.lineTo(W, H); cx.closePath(); cx.fill();
+      if (k === 1 && nf > .05) homes.forEach(([x, y, p]) => { const al = nf*(.6 + .4*Math.sin(t*.7 + p)); cx.fillStyle = `rgba(255,200,120,${al})`; cx.fillRect(x, y, 2.2, 2.2); cx.fillStyle = `rgba(255,190,110,${al*.18})`; cx.beginPath(); cx.arc(x + 1, y + 1, 6, 0, 7); cx.fill(); });
+      if (k === 2) { cx.beginPath(); trees.forEach(([x, h, w]) => { const y = hill(x, 2) + 2; cx.moveTo(x - w, y); cx.lineTo(x, y - h); cx.lineTo(x + w, y); }); cx.fill(); } });
+    cx.restore();
+    // reveal: the new page spreads back out from the switch while the sky stays up behind it
+    if (st.rev > 0) { const B = {x:ox, y:oy}, R = st.rev*Math.hypot(W, H)*1.15;
+      cx.save(); cx.globalCompositeOperation = 'destination-out'; const rg = cx.createRadialGradient(B.x, B.y, Math.max(0, R - 260), B.x, B.y, R + 1);
+      rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = rg; cx.fillRect(0, 0, W, H);
+      if (R > 260) { cx.fillStyle = '#000'; cx.beginPath(); cx.arc(B.x, B.y, R - 260, 0, 7); cx.fill(); }
+      cx.restore(); }
+  }
+
+  function play(to) {
+    const r = btn.getBoundingClientRect(); ox = r.left + r.width/2; oy = r.top + r.height/2;
+    size(); job = {to}; st.ent = 0; st.arc = 0; st.rev = 0; st.hold = 0; sky.style.display = 'block'; document.documentElement.classList.add('sky-busy');
+    gsap.timeline({onUpdate:draw, onComplete:() => { job = null; sky.style.display = 'none'; cx.clearRect(0, 0, W, H); document.documentElement.classList.remove('sky-busy'); }})
+      // the sun and moon move at one steady speed for the whole switch, from the first frame to the last
+      .to(st, {arc:1, duration:4, ease:'none'}, 0)
+      .to(st, {ent:1, duration:.6, ease:'power2.in'}, 0)
+      .add(() => setTheme(to), .6)
+      .to(st, {rev:1, duration:.85, ease:'power2.in'}, 3.15);
+  }
+  btn.addEventListener('click', () => {
+    if (job) return;
+    const to = isDay() ? 'dark' : 'light';
+    if (reduce) setTheme(to); else play(to);
+  });
+  addEventListener('resize', () => { if (job) size(); });
+}
+}
+</script>
+</body>
 </html>

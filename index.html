@@ -139,8 +139,9 @@ footer.love svg{color:#f43f5e;animation:beat 1.8s ease-in-out infinite}
 .year{position:relative;font:800 clamp(96px,13vw,210px)/1 "Inter Tight",sans-serif;letter-spacing:-.06em;overflow:hidden;height:1em;color:var(--mint)}
 .year .yv{display:block;will-change:transform}
 .year .yv+.yv{position:absolute;left:0;top:0}
-.year-sub{color:var(--ink);font:600 20px "Inter Tight",sans-serif;margin:16px 0 0;overflow:hidden;height:1.3em}
-.year-sub span{display:block}
+.year-sub{position:relative;color:var(--ink);font:600 20px "Inter Tight",sans-serif;margin:16px 0 0;overflow:hidden;height:1.3em}
+.year-sub span{display:block;will-change:transform}
+.year-sub span+span{position:absolute;left:0;top:0}
 .ytl{list-style:none;margin:28px 0 0;padding:0;border-left:1px solid var(--line)}
 .ytl li{position:relative;padding:7px 0 7px 20px;color:var(--dim);font-size:14px;transition:color .3s}
 .ytl li::before{content:"";position:absolute;left:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--chip);transition:background .3s,transform .3s}
@@ -618,15 +619,17 @@ const jobEls = [...document.querySelectorAll('.job')];
 ytl.innerHTML = jobEls.map(j => `<li>${esc(j.dataset.co)} · ${esc(j.dataset.y)}</li>`).join('');
 const ytlItems = [...ytl.children];
 let curJob = -1;
+// Flip box's text to the new value. Fast scrolling can change the job again mid-flip, so any flip
+// still running is cleared at once: at most one leaving and one arriving element ever exist.
 function swap(box, cls, text, dir) {
-  const old = box.querySelector('.' + cls + ':last-child');
-  box.querySelectorAll('.' + cls).forEach(e => { if (e !== old) e.remove(); });
-  if (old && old.textContent === text) return;
-  if (reduce || !old) { if (old) old.textContent = text; return; }
-  const nw = old.cloneNode(); nw.textContent = text; box.appendChild(nw);
-  gsap.killTweensOf(old);
-  gsap.to(old, {yPercent:-100*dir, opacity:0, duration:.45, ease:'power3.in', onComplete:() => old.remove()});
-  gsap.fromTo(nw, {yPercent:100*dir, opacity:0}, {yPercent:0, opacity:1, duration:.7, ease:'expo.out', delay:.12});
+  const items = [...box.querySelectorAll('.' + cls)], cur = items[items.length - 1];
+  items.slice(0, -1).forEach(e => { gsap.killTweensOf(e); e.remove(); });
+  if (cur.textContent === text) return;
+  gsap.killTweensOf(cur);
+  if (reduce) { cur.textContent = text; gsap.set(cur, {clearProps:'transform,opacity'}); return; }
+  const nw = cur.cloneNode(); nw.removeAttribute('id'); nw.removeAttribute('style'); nw.textContent = text; box.appendChild(nw);
+  gsap.to(cur, {yPercent:-100*dir, opacity:0, duration:.3, ease:'power2.in', onComplete:() => cur.remove()});
+  gsap.fromTo(nw, {yPercent:100*dir, opacity:0}, {yPercent:0, opacity:1, duration:.5, ease:'expo.out', delay:.05});
 }
 function pickJob() {
   const line = innerHeight*.5; let idx = 0;
@@ -634,7 +637,7 @@ function pickJob() {
   if (idx === curJob) return;
   const dir = idx > curJob ? 1 : -1; curJob = idx;
   const j = jobEls[idx];
-  if (yearBox.querySelector('.yv').textContent !== j.dataset.y || yearBox.children.length > 1) swap(yearBox, 'yv', j.dataset.y, dir);
+  swap(yearBox, 'yv', j.dataset.y, dir);
   swap(subBox, 'ys', j.dataset.co, dir);
   ytlItems.forEach((li, i) => li.classList.toggle('on', i === idx));
 }
